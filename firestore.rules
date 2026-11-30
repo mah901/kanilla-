@@ -5,8 +5,12 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null && request.auth.token.email != null; }
     function email() { return request.auth.token.email.lower(); }
-    function isAdmin() { return signed() && email() == 'men69429@gmail.com'; }
     function userDoc() { return /databases/$(database)/documents/users/$(email()); }
+    // الإدارة = صاحب الحساب الرئيسي، أو أي مستخدم معطى «صلاحيات كاملة» من الإعدادات
+    function isAdmin() {
+      return signed() && (email() == 'men69429@gmail.com'
+        || (exists(userDoc()) && get(userDoc()).data.get('admin', false) == true));
+    }
     function inBranch(b) { return signed() && exists(userDoc()) && get(userDoc()).data.branch == b; }
 
     match /settings/{id} {
@@ -27,8 +31,8 @@ service cloud.firestore {
 
       match /{col}/{d} {
         allow read, write: if isAdmin();
-        allow read, create, update: if inBranch(b) && col in ['products', 'invoices', 'moves', 'expenses', 'returns'];
-        allow delete: if inBranch(b) && col == 'products';
+        allow read, create, update: if inBranch(b) && col in ['products', 'invoices', 'moves', 'expenses', 'returns', 'files', 'fileparts'];
+        allow delete: if inBranch(b) && col in ['products', 'files', 'fileparts'];
       }
     }
 
