@@ -391,7 +391,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='3.5';
+const APP_VER='3.6';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -443,6 +443,7 @@ const wrapDb=raw=>({doc:p=>raw.doc(DATA_ROOT+p),collection:p=>raw.collection(DAT
 /* =====================  الترجمة / Çeviri / Translations  ===================== */
 const L={
 ar:{
+"dt.label":"📅 تاريخ الفاتورة","dt.done":"تغيّر تاريخ الفاتورة {n}","dt.bad":"التاريخ غير صحيح","dt.hist":"تغيير التاريخ","dt.future":"التاريخ بالمستقبل، متأكد؟",
 "lo.confirm":"أكيد بدك تطلع من الحساب؟","lo.why":"سبب آخر خروج","lo.btn":"ضغطت زر الخروج","lo.sess":"الجلسة انتهت من Firebase (مو من الجهاز)","lo.at":"{d}",
 "ad.btn":"➕ إضافة أصناف للفاتورة","ad.banner":"عم تضيف أصناف على الفاتورة {n} — {c}","ad.hint":"اختار الأصناف وكمياتها، ولما تخلص اضغط «إضافة للفاتورة». الزبون والخصم وطريقة الدفع والعملة بيضلوا متل ما هني.","ad.cancel":"إلغاء الإضافة","ad.save":"إضافة للفاتورة","ad.addVal":"قيمة الإضافة","ad.oldTot":"مجموع الفاتورة الحالي","ad.newTot":"المجموع الجديد للفاتورة","ad.done":"انضافت الأصناف للفاتورة {n}","ad.cancelled":"الفاتورة ملغاة، ما فيك تضيف عليها","ad.hist":"إضافات على الفاتورة","ad.note":"إضافة",
 "bx.label":"عدد الكراتين","bx.unit":"كرتونة","bx.ask":"كم كرتونة انشحن للطلبية {n}؟","bx.tot":"مجموع الكراتين المشحونة",
@@ -495,6 +496,7 @@ ar:{
 "rt.btn":"مرتجع / استبدال","rt.title":"مرتجع / استبدال — فاتورة {n}","rt.sold":"المباع","rt.prev":"أُرجع سابقاً","rt.qty":"كمية الإرجاع","rt.type":"النوع","rt.return":"مرتجع (استرداد المبلغ)","rt.exchange":"استبدال بأصناف أخرى","rt.restock":"إعادة الأصناف للمخزون (ألغِ التحديد إن كانت تالفة)","rt.method":"طريقة رد المبلغ","rt.account":"خصم من رصيد الزبون (ذمة)","rt.reason":"السبب","rt.refund":"قيمة المرتجع: {a}","rt.none":"حدد كمية للإرجاع","rt.confirm":"تأكيد المرتجع","rt.next":"متابعة: اختيار الأصناف الجديدة","rt.saved":"تم تسجيل المرتجع","rt.list":"المرتجعات والاستبدال","rt.empty":"لا توجد مرتجعات","rt.t.return":"مرتجع","rt.t.exchange":"استبدال","rt.banner":"استبدال للفاتورة {n} — رصيد الاستبدال: {a}","rt.bannerHint":"أضف الأصناف الجديدة ثم احفظ. الفرق يُدفع أو يُرد تلقائياً.","rt.cancelEx":"إلغاء الاستبدال","rt.needItems":"أضف الأصناف الجديدة للاستبدال (أو اختر «مرتجع» بدل «استبدال»)","rt.wrongBranch":"أكمل الاستبدال من نفس الفرع الذي بدأته منه","inv.exchCredit":"رصيد الاستبدال","inv.payable":"المطلوب دفعه","inv.exchOf":"استبدال عن الفاتورة {n}","i.hasReturns":"لا يمكن إلغاء فاتورة عليها مرتجعات","i.exchBlock":"لا يمكن إلغاء فاتورة استبدال","pay.refund":"مرتجعات","k.refund":"مرتجعات مدفوعة","mv.return":"مرتجع","bk.title":"النسخ الاحتياطي التلقائي (على السحابة)","bk.hint":"يُنفَّذ تلقائياً مرة كل يوم عند أول فتح لتطبيق الإدارة، ويحتفظ بآخر 14 يوماً. إذا لم تفتح التطبيق يوماً فلن تُؤخذ نسخة ذلك اليوم.","bk.now":"نسخ الآن","bk.dl":"تنزيل","bk.ok":"تم النسخ الاحتياطي","bk.fail":"فشل النسخ:","bk.last":"آخر نسخة","bk.none":"لا توجد نسخ بعد","bk.busy":"جارٍ النسخ..."
 },
 tr:{
+"dt.label":"📅 Fatura tarihi","dt.done":"{n} faturasının tarihi değişti","dt.bad":"Geçersiz tarih","dt.hist":"Tarih değişikliği","dt.future":"Tarih gelecekte, emin misiniz?",
 "lo.confirm":"Çıkış yapmak istediğinize emin misiniz?","lo.why":"Son çıkış nedeni","lo.btn":"Çıkış düğmesine basıldı","lo.sess":"Oturum Firebase tarafından sonlandırıldı","lo.at":"{d}",
 "ad.btn":"➕ Faturaya ürün ekle","ad.banner":"{n} faturasına ürün ekleniyor — {c}","ad.hint":"Ürünleri ve miktarları seçin, bitince «Faturaya ekle» düğmesine basın. Müşteri, indirim, ödeme ve para birimi aynı kalır.","ad.cancel":"Eklemeyi iptal et","ad.save":"Faturaya ekle","ad.addVal":"Eklenen tutar","ad.oldTot":"Mevcut fatura toplamı","ad.newTot":"Yeni fatura toplamı","ad.done":"Ürünler {n} faturasına eklendi","ad.cancelled":"Fatura iptal edilmiş, ekleme yapılamaz","ad.hist":"Faturaya eklemeler","ad.note":"ekleme",
 "bx.label":"Koli sayısı","bx.unit":"koli","bx.ask":"{n} siparişi için kaç koli gönderildi?","bx.tot":"Gönderilen toplam koli",
@@ -547,6 +549,7 @@ tr:{
 "rt.btn":"İade / Değişim","rt.title":"İade / Değişim — Fatura {n}","rt.sold":"Satılan","rt.prev":"Önce iade","rt.qty":"İade adedi","rt.type":"Tür","rt.return":"İade (para iadesi)","rt.exchange":"Başka ürünle değişim","rt.restock":"Ürünleri stoğa geri ekle (hasarlıysa işareti kaldırın)","rt.method":"Para iadesi yöntemi","rt.account":"Müşteri bakiyesinden düş (veresiye)","rt.reason":"Neden","rt.refund":"İade tutarı: {a}","rt.none":"İade adedi girin","rt.confirm":"İadeyi onayla","rt.next":"Devam: yeni ürünleri seç","rt.saved":"İade kaydedildi","rt.list":"İadeler ve Değişimler","rt.empty":"İade yok","rt.t.return":"İade","rt.t.exchange":"Değişim","rt.banner":"{n} nolu fatura için değişim — değişim kredisi: {a}","rt.bannerHint":"Yeni ürünleri ekleyip kaydedin. Fark otomatik tahsil edilir veya iade edilir.","rt.cancelEx":"Değişimi iptal et","rt.needItems":"Değişim için yeni ürün ekleyin (veya «Değişim» yerine «İade» seçin)","rt.wrongBranch":"Değişimi başladığınız şubeden tamamlayın","inv.exchCredit":"Değişim kredisi","inv.payable":"Ödenecek tutar","inv.exchOf":"{n} nolu faturanın değişimi","i.hasReturns":"İadesi olan fatura iptal edilemez","i.exchBlock":"Değişim faturası iptal edilemez","pay.refund":"İadeler","k.refund":"Ödenen iadeler","mv.return":"İade","bk.title":"Otomatik yedekleme (bulut)","bk.hint":"Yönetim uygulaması günün ilk açılışında otomatik çalışır, son 14 günü saklar. Bir gün uygulamayı açmazsanız o gün yedek alınmaz.","bk.now":"Şimdi yedekle","bk.dl":"İndir","bk.ok":"Yedekleme tamamlandı","bk.fail":"Yedekleme başarısız:","bk.last":"Son yedek","bk.none":"Henüz yedek yok","bk.busy":"Yedekleniyor..."
 },
 en:{
+"dt.label":"📅 Invoice date","dt.done":"Date of invoice {n} changed","dt.bad":"Invalid date","dt.hist":"Date change","dt.future":"The date is in the future, are you sure?",
 "lo.confirm":"Are you sure you want to log out?","lo.why":"Last logout reason","lo.btn":"Logout button pressed","lo.sess":"Session ended by Firebase (not the device)","lo.at":"{d}",
 "ad.btn":"➕ Add items to invoice","ad.banner":"Adding items to invoice {n} — {c}","ad.hint":"Pick the items and quantities, then press «Add to invoice». Customer, discount, payment and currency stay as they are.","ad.cancel":"Cancel adding","ad.save":"Add to invoice","ad.addVal":"Added amount","ad.oldTot":"Current invoice total","ad.newTot":"New invoice total","ad.done":"Items added to invoice {n}","ad.cancelled":"The invoice is cancelled; nothing can be added","ad.hist":"Additions to this invoice","ad.note":"addition",
 "bx.label":"Cartons","bx.unit":"cartons","bx.ask":"How many cartons were shipped for order {n}?","bx.tot":"Total cartons shipped",
@@ -1231,6 +1234,19 @@ function invTotals(inv,items){
  const r=v=>Math.round(v*100)/100;
  return {subtotal:r(sub),discount:r(d),tax:r(tax),total:r(sub-d+tax)};
 }
+/* ---------- تعديل تاريخ الفاتورة ---------- */
+const toLocalInput=d=>{const x=new Date(d);if(isNaN(x))return '';const z=n=>String(n).padStart(2,'0');return `${x.getFullYear()}-${z(x.getMonth()+1)}-${z(x.getDate())}T${z(x.getHours())}:${z(x.getMinutes())}`};
+function setInvDate(bid,id,v){
+ const i=I(bid).find(x=>x.id===id)||(curInv&&curInv.id===id?curInv:null);if(!i)return;
+ const d=new Date(v);if(!v||isNaN(d))return alert(tt('dt.bad'));
+ if(d.getTime()>Date.now()+864e5&&!confirm(tt('dt.future')))return showInv(curInv||i);
+ const iso=d.toISOString(),log={from:i.date,to:iso,at:new Date().toISOString(),by:me.email};
+ const dateLog=[...(i.dateLog||[]),log];
+ i.date=iso;i.dateLog=dateLog;if(curInv&&curInv.id===id){curInv.date=iso;curInv.dateLog=dateLog}
+ fire(db.doc(`branches/${bid}/invoices/${id}`).update({date:iso,dateLog}));
+ toast('✓ '+tt('dt.done',{n:(i.pre||'')+i.no}));
+ if(curInv&&curInv.id===id)showInv(curInv);
+}
 function startAddTo(bid,id){
  const inv=I(bid).find(x=>x.id===id)||(curInv&&curInv.id===id?curInv:null);
  if(!inv)return alert(tt('i.notFound'));
@@ -1750,7 +1766,7 @@ function invHTML(i,paper){
  const retBtn=i.cancelled||!i.id?'':`<button class="b s" onclick="closeModal();openReturn(S.cur,'${i.id}')">${tt('rt.btn')}</button>`;
  const cust=esc(i.customer||tt('inv.cash')),lines=i.items||[];
  const stamp=i.cancelled?`<div class="stamp">${tt('inv.cancelled')}</div>`:'';
- const act=(i.id&&!i.cancelled?`<div class="card no-print" style="margin-top:12px;padding:12px"><div class="row" style="align-items:end"><div><label>${tt('ofc.label')}</label><select onchange="setOfficial(S.cur,'${i.id}',this.value)">${offOpts(i.official)}</select></div><div><label>📦 ${tt('bx.label')}</label><input type="number" min="0" step="1" inputmode="numeric" value="${+i.boxes||''}" onchange="setBoxes(S.cur,'${i.id}',this.value)"></div><div><label>${tt('bd.status')}</label><select onchange="setShip(S.cur,'${i.id}',this.value)">${SHIP.map(x=>`<option value="${x}" ${shipOf(i)===x?'selected':''}>${tt('bd.'+x)}</option>`).join('')}</select></div><div><button class="b s" onclick="pickPdf()">${tt('at.btn')}</button></div><div><button class="b" onclick="startAddTo(S.cur,'${i.id}')">${tt('ad.btn')}</button></div></div>${(i.edits||[]).length?`<div class="sub" style="margin-top:8px"><b>${tt('ad.hist')}:</b> ${i.edits.map(e=>`${fmt(e.at)} (+${moneyC(e.delta,symOf(i))})`).join(' · ')}</div>`:''}<div style="margin-top:8px"><b style="font-size:13px">${tt('at.title')}:</b> ${filesHTML(i,S.cur)}</div></div>`:'')+`<div class="act"><select title="${tt('inv.paper')}" onchange="setPaper(this.value)">${[['80','inv.r80'],['58','inv.r58'],['a4','inv.a4']].map(([k,l])=>`<option value="${k}" ${k==paper?'selected':''}>${tt(l)}</option>`).join('')}</select><button class="b s" onclick="invXlsx()">⬇ Excel</button><button class="b" onclick="printInv()">${tt('inv.print')}</button>${retBtn}<button class="b s" onclick="closeModal()">${tt('btn.close')}</button></div>`;
+ const act=(i.id&&!i.cancelled?`<div class="card no-print" style="margin-top:12px;padding:12px"><div class="row" style="align-items:end"><div><label>${tt('dt.label')}</label><input type="datetime-local" value="${toLocalInput(i.date)}" onchange="setInvDate(S.cur,'${i.id}',this.value)"></div><div><label>${tt('ofc.label')}</label><select onchange="setOfficial(S.cur,'${i.id}',this.value)">${offOpts(i.official)}</select></div><div><label>📦 ${tt('bx.label')}</label><input type="number" min="0" step="1" inputmode="numeric" value="${+i.boxes||''}" onchange="setBoxes(S.cur,'${i.id}',this.value)"></div><div><label>${tt('bd.status')}</label><select onchange="setShip(S.cur,'${i.id}',this.value)">${SHIP.map(x=>`<option value="${x}" ${shipOf(i)===x?'selected':''}>${tt('bd.'+x)}</option>`).join('')}</select></div><div><button class="b s" onclick="pickPdf()">${tt('at.btn')}</button></div><div><button class="b" onclick="startAddTo(S.cur,'${i.id}')">${tt('ad.btn')}</button></div></div>${(i.dateLog||[]).length?`<div class="sub" style="margin-top:8px"><b>${tt('dt.hist')}:</b> ${i.dateLog.map(e=>`<span dir="ltr">${fmt(e.from)} → ${fmt(e.to)}</span>`).join(' · ')}</div>`:''}${(i.edits||[]).length?`<div class="sub" style="margin-top:8px"><b>${tt('ad.hist')}:</b> ${i.edits.map(e=>`${fmt(e.at)} (+${moneyC(e.delta,symOf(i))})`).join(' · ')}</div>`:''}<div style="margin-top:8px"><b style="font-size:13px">${tt('at.title')}:</b> ${filesHTML(i,S.cur)}</div></div>`:'')+`<div class="act"><select title="${tt('inv.paper')}" onchange="setPaper(this.value)">${[['80','inv.r80'],['58','inv.r58'],['a4','inv.a4']].map(([k,l])=>`<option value="${k}" ${k==paper?'selected':''}>${tt(l)}</option>`).join('')}</select><button class="b s" onclick="invXlsx()">⬇ Excel</button><button class="b" onclick="printInv()">${tt('inv.print')}</button>${retBtn}<button class="b s" onclick="closeModal()">${tt('btn.close')}</button></div>`;
  if(paper==='a4')return orderFormHTML(i,c,io,stamp,act,polHTML,code,raw);
  const kv=(k,v)=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`;
  return `<div class="box rcpt"><div class="rc ${paper==='58'?'w58':''}">${stamp}
