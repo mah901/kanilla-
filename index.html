@@ -391,7 +391,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='3.6';
+const APP_VER='3.7';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -443,6 +443,7 @@ const wrapDb=raw=>({doc:p=>raw.doc(DATA_ROOT+p),collection:p=>raw.collection(DAT
 /* =====================  الترجمة / Çeviri / Translations  ===================== */
 const L={
 ar:{
+"lo.refresh":"Firebase رفض تجديد الدخول","lo.store":"الموبايل مسح بيانات تسجيل الدخول","lo.noacc":"الحساب مش موجود أو ما إله صلاحية","lo.err":"تفاصيل",
 "dt.label":"📅 تاريخ الفاتورة","dt.done":"تغيّر تاريخ الفاتورة {n}","dt.bad":"التاريخ غير صحيح","dt.hist":"تغيير التاريخ","dt.future":"التاريخ بالمستقبل، متأكد؟",
 "lo.confirm":"أكيد بدك تطلع من الحساب؟","lo.why":"سبب آخر خروج","lo.btn":"ضغطت زر الخروج","lo.sess":"الجلسة انتهت من Firebase (مو من الجهاز)","lo.at":"{d}",
 "ad.btn":"➕ إضافة أصناف للفاتورة","ad.banner":"عم تضيف أصناف على الفاتورة {n} — {c}","ad.hint":"اختار الأصناف وكمياتها، ولما تخلص اضغط «إضافة للفاتورة». الزبون والخصم وطريقة الدفع والعملة بيضلوا متل ما هني.","ad.cancel":"إلغاء الإضافة","ad.save":"إضافة للفاتورة","ad.addVal":"قيمة الإضافة","ad.oldTot":"مجموع الفاتورة الحالي","ad.newTot":"المجموع الجديد للفاتورة","ad.done":"انضافت الأصناف للفاتورة {n}","ad.cancelled":"الفاتورة ملغاة، ما فيك تضيف عليها","ad.hist":"إضافات على الفاتورة","ad.note":"إضافة",
@@ -496,6 +497,7 @@ ar:{
 "rt.btn":"مرتجع / استبدال","rt.title":"مرتجع / استبدال — فاتورة {n}","rt.sold":"المباع","rt.prev":"أُرجع سابقاً","rt.qty":"كمية الإرجاع","rt.type":"النوع","rt.return":"مرتجع (استرداد المبلغ)","rt.exchange":"استبدال بأصناف أخرى","rt.restock":"إعادة الأصناف للمخزون (ألغِ التحديد إن كانت تالفة)","rt.method":"طريقة رد المبلغ","rt.account":"خصم من رصيد الزبون (ذمة)","rt.reason":"السبب","rt.refund":"قيمة المرتجع: {a}","rt.none":"حدد كمية للإرجاع","rt.confirm":"تأكيد المرتجع","rt.next":"متابعة: اختيار الأصناف الجديدة","rt.saved":"تم تسجيل المرتجع","rt.list":"المرتجعات والاستبدال","rt.empty":"لا توجد مرتجعات","rt.t.return":"مرتجع","rt.t.exchange":"استبدال","rt.banner":"استبدال للفاتورة {n} — رصيد الاستبدال: {a}","rt.bannerHint":"أضف الأصناف الجديدة ثم احفظ. الفرق يُدفع أو يُرد تلقائياً.","rt.cancelEx":"إلغاء الاستبدال","rt.needItems":"أضف الأصناف الجديدة للاستبدال (أو اختر «مرتجع» بدل «استبدال»)","rt.wrongBranch":"أكمل الاستبدال من نفس الفرع الذي بدأته منه","inv.exchCredit":"رصيد الاستبدال","inv.payable":"المطلوب دفعه","inv.exchOf":"استبدال عن الفاتورة {n}","i.hasReturns":"لا يمكن إلغاء فاتورة عليها مرتجعات","i.exchBlock":"لا يمكن إلغاء فاتورة استبدال","pay.refund":"مرتجعات","k.refund":"مرتجعات مدفوعة","mv.return":"مرتجع","bk.title":"النسخ الاحتياطي التلقائي (على السحابة)","bk.hint":"يُنفَّذ تلقائياً مرة كل يوم عند أول فتح لتطبيق الإدارة، ويحتفظ بآخر 14 يوماً. إذا لم تفتح التطبيق يوماً فلن تُؤخذ نسخة ذلك اليوم.","bk.now":"نسخ الآن","bk.dl":"تنزيل","bk.ok":"تم النسخ الاحتياطي","bk.fail":"فشل النسخ:","bk.last":"آخر نسخة","bk.none":"لا توجد نسخ بعد","bk.busy":"جارٍ النسخ..."
 },
 tr:{
+"lo.refresh":"Firebase oturum yenilemeyi reddetti","lo.store":"Telefon giriş verilerini sildi","lo.noacc":"Hesap yok veya yetkisi yok","lo.err":"Ayrıntı",
 "dt.label":"📅 Fatura tarihi","dt.done":"{n} faturasının tarihi değişti","dt.bad":"Geçersiz tarih","dt.hist":"Tarih değişikliği","dt.future":"Tarih gelecekte, emin misiniz?",
 "lo.confirm":"Çıkış yapmak istediğinize emin misiniz?","lo.why":"Son çıkış nedeni","lo.btn":"Çıkış düğmesine basıldı","lo.sess":"Oturum Firebase tarafından sonlandırıldı","lo.at":"{d}",
 "ad.btn":"➕ Faturaya ürün ekle","ad.banner":"{n} faturasına ürün ekleniyor — {c}","ad.hint":"Ürünleri ve miktarları seçin, bitince «Faturaya ekle» düğmesine basın. Müşteri, indirim, ödeme ve para birimi aynı kalır.","ad.cancel":"Eklemeyi iptal et","ad.save":"Faturaya ekle","ad.addVal":"Eklenen tutar","ad.oldTot":"Mevcut fatura toplamı","ad.newTot":"Yeni fatura toplamı","ad.done":"Ürünler {n} faturasına eklendi","ad.cancelled":"Fatura iptal edilmiş, ekleme yapılamaz","ad.hist":"Faturaya eklemeler","ad.note":"ekleme",
@@ -549,6 +551,7 @@ tr:{
 "rt.btn":"İade / Değişim","rt.title":"İade / Değişim — Fatura {n}","rt.sold":"Satılan","rt.prev":"Önce iade","rt.qty":"İade adedi","rt.type":"Tür","rt.return":"İade (para iadesi)","rt.exchange":"Başka ürünle değişim","rt.restock":"Ürünleri stoğa geri ekle (hasarlıysa işareti kaldırın)","rt.method":"Para iadesi yöntemi","rt.account":"Müşteri bakiyesinden düş (veresiye)","rt.reason":"Neden","rt.refund":"İade tutarı: {a}","rt.none":"İade adedi girin","rt.confirm":"İadeyi onayla","rt.next":"Devam: yeni ürünleri seç","rt.saved":"İade kaydedildi","rt.list":"İadeler ve Değişimler","rt.empty":"İade yok","rt.t.return":"İade","rt.t.exchange":"Değişim","rt.banner":"{n} nolu fatura için değişim — değişim kredisi: {a}","rt.bannerHint":"Yeni ürünleri ekleyip kaydedin. Fark otomatik tahsil edilir veya iade edilir.","rt.cancelEx":"Değişimi iptal et","rt.needItems":"Değişim için yeni ürün ekleyin (veya «Değişim» yerine «İade» seçin)","rt.wrongBranch":"Değişimi başladığınız şubeden tamamlayın","inv.exchCredit":"Değişim kredisi","inv.payable":"Ödenecek tutar","inv.exchOf":"{n} nolu faturanın değişimi","i.hasReturns":"İadesi olan fatura iptal edilemez","i.exchBlock":"Değişim faturası iptal edilemez","pay.refund":"İadeler","k.refund":"Ödenen iadeler","mv.return":"İade","bk.title":"Otomatik yedekleme (bulut)","bk.hint":"Yönetim uygulaması günün ilk açılışında otomatik çalışır, son 14 günü saklar. Bir gün uygulamayı açmazsanız o gün yedek alınmaz.","bk.now":"Şimdi yedekle","bk.dl":"İndir","bk.ok":"Yedekleme tamamlandı","bk.fail":"Yedekleme başarısız:","bk.last":"Son yedek","bk.none":"Henüz yedek yok","bk.busy":"Yedekleniyor..."
 },
 en:{
+"lo.refresh":"Firebase refused to renew the login","lo.store":"The phone deleted the login data","lo.noacc":"Account missing or not authorized","lo.err":"Details",
 "dt.label":"📅 Invoice date","dt.done":"Date of invoice {n} changed","dt.bad":"Invalid date","dt.hist":"Date change","dt.future":"The date is in the future, are you sure?",
 "lo.confirm":"Are you sure you want to log out?","lo.why":"Last logout reason","lo.btn":"Logout button pressed","lo.sess":"Session ended by Firebase (not the device)","lo.at":"{d}",
 "ad.btn":"➕ Add items to invoice","ad.banner":"Adding items to invoice {n} — {c}","ad.hint":"Pick the items and quantities, then press «Add to invoice». Customer, discount, payment and currency stay as they are.","ad.cancel":"Cancel adding","ad.save":"Add to invoice","ad.addVal":"Added amount","ad.oldTot":"Current invoice total","ad.newTot":"New invoice total","ad.done":"Items added to invoice {n}","ad.cancelled":"The invoice is cancelled; nothing can be added","ad.hist":"Additions to this invoice","ad.note":"addition",
@@ -723,7 +726,14 @@ function stopAll(){
 }
 async function onAuth(u){
  authReady=true;stopAll();
- if(!u){if(lsGet('kn_in')){lsSet('kn_out',JSON.stringify({why:'sess',at:new Date().toISOString()}));lsSet('kn_in',null)}me=null;render();return}
+ if(!u){
+  if(lsGet('kn_in')){
+   let why=hadUser?'refresh':'store',err='';
+   try{const a=JSON.parse(lsGet('kn_autherr')||'null');if(a&&a.api==='refresh'&&Date.now()-new Date(a.at)<36e5*24){why='refresh';err=a.st+' '+a.msg}}catch(e){}
+   lsSet('kn_out',JSON.stringify({why,err,at:new Date().toISOString()}));lsSet('kn_in',null);
+  }
+  hadUser=false;me=null;render();return}
+ hadUser=true;
  lsSet('kn_in','1');
  const email=(u.email||'').toLowerCase();
  if(email===ADMIN_EMAIL.toLowerCase()){me={email,role:'admin'}}
@@ -740,7 +750,7 @@ async function onAuth(u){
    window.addEventListener('online',()=>{if(auth.currentUser)onAuth(auth.currentUser)},{once:true});
    return;
   }
-  if(!d||!d.exists||!d.data().branch){loginMsg=tt('login.noBranch');await auth.signOut();return}
+  if(!d||!d.exists||!d.data().branch){loginMsg=tt('login.noBranch');lsSet('kn_out',JSON.stringify({why:'noacc',err:denied?'permission-denied':'',at:new Date().toISOString()}));lsSet('kn_in',null);await auth.signOut();return}
   const ud=d.data();
   me=ud.admin===true?{email,role:'admin',branch:ud.branch,name:ud.name||''}:{email,role:'branch',branch:ud.branch,name:ud.name||''};
  }
@@ -836,6 +846,11 @@ async function resetPw(){
  if(!e)return alert(tt('pw.needEmail'));
  try{await auth.sendPasswordResetEmail(e);alert(tt('pw.sent',{e}))}catch(x){alert(authErr(x))}
 }
+/* تشخيص الخروج: نسجّل رسالة خطأ Firebase الحقيقية لما يرفض تجديد الدخول */
+(function(){try{const f=window.fetch;if(!f)return;window.fetch=function(u,o){const url=String(u&&u.url||u);const p=f.apply(this,arguments);
+ if(/securetoken\.googleapis\.com|identitytoolkit\.googleapis\.com/.test(url))p.then(r=>{if(!r.ok)r.clone().json().then(j=>{try{localStorage.setItem('kn_autherr',JSON.stringify({at:new Date().toISOString(),st:r.status,msg:(j&&j.error&&(j.error.message||j.error.status))||'',api:/securetoken/.test(url)?'refresh':'signin'}))}catch(e){}}).catch(()=>{})}).catch(e=>{});
+ return p}}catch(e){}})();
+let hadUser=false;
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 function logout(){if(!confirm(tt('lo.confirm')))return;lsSet('kn_out',JSON.stringify({why:'btn',at:new Date().toISOString()}));lsSet('kn_in',null);auth.signOut()}
 
@@ -1008,7 +1023,7 @@ function loginView(){
  <label>${tt('login.email')}</label><input id="le" type="email" autocomplete="username" required>
  <label>${tt('login.pass')}</label><input id="lp" type="password" autocomplete="current-password" required>
  ${loginMsg?`<p class="low">${esc(loginMsg)}</p>`:''}
- ${(()=>{try{const o=JSON.parse(lsGet('kn_out')||'null');return o?`<p class="sub" style="font-size:12px">ℹ️ ${tt('lo.why')}: ${tt(o.why==='btn'?'lo.btn':'lo.sess')} · <span dir="ltr">${esc(fmt(o.at))}</span></p>`:''}catch(e){return ''}})()}
+ ${(()=>{try{const o=JSON.parse(lsGet('kn_out')||'null');return o?`<p class="sub" style="font-size:12px">ℹ️ ${tt('lo.why')}: ${tt({btn:'lo.btn',refresh:'lo.refresh',store:'lo.store',noacc:'lo.noacc'}[o.why]||'lo.sess')+(o.err?` <span dir="ltr" style="opacity:.8">(${esc(o.err)})</span>`:'')} · <span dir="ltr">${esc(fmt(o.at))}</span></p>`:''}catch(e){return ''}})()}
  <div class="act"><button class="b g" type="submit">${tt('login.btn')}</button><button type="button" class="b s" onclick="resetPw()">${tt('login.forgot')}</button></div></form>${installHint()}</div>`;
 }
 
