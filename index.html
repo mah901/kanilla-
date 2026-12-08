@@ -391,7 +391,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='3.7';
+const APP_VER='3.8';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -443,6 +443,7 @@ const wrapDb=raw=>({doc:p=>raw.doc(DATA_ROOT+p),collection:p=>raw.collection(DAT
 /* =====================  الترجمة / Çeviri / Translations  ===================== */
 const L={
 ar:{
+"vc.hint":"كل عملة إلها حساباتها لحالها، بدون أي تحويل بين العملات","vc.usd":"دولار","vc.try":"ليرة تركية","vc.eur":"يورو","vc.stockBase":"قيمة المخزون (بسعر التكلفة)","vc.salBase":"الرواتب محسوبة بالعملة الأساسية","x.cur":"العملة","vc.of":"حسابات {c}",
 "lo.refresh":"Firebase رفض تجديد الدخول","lo.store":"الموبايل مسح بيانات تسجيل الدخول","lo.noacc":"الحساب مش موجود أو ما إله صلاحية","lo.err":"تفاصيل",
 "dt.label":"📅 تاريخ الفاتورة","dt.done":"تغيّر تاريخ الفاتورة {n}","dt.bad":"التاريخ غير صحيح","dt.hist":"تغيير التاريخ","dt.future":"التاريخ بالمستقبل، متأكد؟",
 "lo.confirm":"أكيد بدك تطلع من الحساب؟","lo.why":"سبب آخر خروج","lo.btn":"ضغطت زر الخروج","lo.sess":"الجلسة انتهت من Firebase (مو من الجهاز)","lo.at":"{d}",
@@ -497,6 +498,7 @@ ar:{
 "rt.btn":"مرتجع / استبدال","rt.title":"مرتجع / استبدال — فاتورة {n}","rt.sold":"المباع","rt.prev":"أُرجع سابقاً","rt.qty":"كمية الإرجاع","rt.type":"النوع","rt.return":"مرتجع (استرداد المبلغ)","rt.exchange":"استبدال بأصناف أخرى","rt.restock":"إعادة الأصناف للمخزون (ألغِ التحديد إن كانت تالفة)","rt.method":"طريقة رد المبلغ","rt.account":"خصم من رصيد الزبون (ذمة)","rt.reason":"السبب","rt.refund":"قيمة المرتجع: {a}","rt.none":"حدد كمية للإرجاع","rt.confirm":"تأكيد المرتجع","rt.next":"متابعة: اختيار الأصناف الجديدة","rt.saved":"تم تسجيل المرتجع","rt.list":"المرتجعات والاستبدال","rt.empty":"لا توجد مرتجعات","rt.t.return":"مرتجع","rt.t.exchange":"استبدال","rt.banner":"استبدال للفاتورة {n} — رصيد الاستبدال: {a}","rt.bannerHint":"أضف الأصناف الجديدة ثم احفظ. الفرق يُدفع أو يُرد تلقائياً.","rt.cancelEx":"إلغاء الاستبدال","rt.needItems":"أضف الأصناف الجديدة للاستبدال (أو اختر «مرتجع» بدل «استبدال»)","rt.wrongBranch":"أكمل الاستبدال من نفس الفرع الذي بدأته منه","inv.exchCredit":"رصيد الاستبدال","inv.payable":"المطلوب دفعه","inv.exchOf":"استبدال عن الفاتورة {n}","i.hasReturns":"لا يمكن إلغاء فاتورة عليها مرتجعات","i.exchBlock":"لا يمكن إلغاء فاتورة استبدال","pay.refund":"مرتجعات","k.refund":"مرتجعات مدفوعة","mv.return":"مرتجع","bk.title":"النسخ الاحتياطي التلقائي (على السحابة)","bk.hint":"يُنفَّذ تلقائياً مرة كل يوم عند أول فتح لتطبيق الإدارة، ويحتفظ بآخر 14 يوماً. إذا لم تفتح التطبيق يوماً فلن تُؤخذ نسخة ذلك اليوم.","bk.now":"نسخ الآن","bk.dl":"تنزيل","bk.ok":"تم النسخ الاحتياطي","bk.fail":"فشل النسخ:","bk.last":"آخر نسخة","bk.none":"لا توجد نسخ بعد","bk.busy":"جارٍ النسخ..."
 },
 tr:{
+"vc.hint":"Her para biriminin hesabı ayrı tutulur, birimler arasında çevirme yapılmaz","vc.usd":"Dolar","vc.try":"Türk lirası","vc.eur":"Euro","vc.stockBase":"Stok değeri (maliyetle)","vc.salBase":"Maaşlar ana para biriminde","x.cur":"Para birimi","vc.of":"{c} hesapları",
 "lo.refresh":"Firebase oturum yenilemeyi reddetti","lo.store":"Telefon giriş verilerini sildi","lo.noacc":"Hesap yok veya yetkisi yok","lo.err":"Ayrıntı",
 "dt.label":"📅 Fatura tarihi","dt.done":"{n} faturasının tarihi değişti","dt.bad":"Geçersiz tarih","dt.hist":"Tarih değişikliği","dt.future":"Tarih gelecekte, emin misiniz?",
 "lo.confirm":"Çıkış yapmak istediğinize emin misiniz?","lo.why":"Son çıkış nedeni","lo.btn":"Çıkış düğmesine basıldı","lo.sess":"Oturum Firebase tarafından sonlandırıldı","lo.at":"{d}",
@@ -551,6 +553,7 @@ tr:{
 "rt.btn":"İade / Değişim","rt.title":"İade / Değişim — Fatura {n}","rt.sold":"Satılan","rt.prev":"Önce iade","rt.qty":"İade adedi","rt.type":"Tür","rt.return":"İade (para iadesi)","rt.exchange":"Başka ürünle değişim","rt.restock":"Ürünleri stoğa geri ekle (hasarlıysa işareti kaldırın)","rt.method":"Para iadesi yöntemi","rt.account":"Müşteri bakiyesinden düş (veresiye)","rt.reason":"Neden","rt.refund":"İade tutarı: {a}","rt.none":"İade adedi girin","rt.confirm":"İadeyi onayla","rt.next":"Devam: yeni ürünleri seç","rt.saved":"İade kaydedildi","rt.list":"İadeler ve Değişimler","rt.empty":"İade yok","rt.t.return":"İade","rt.t.exchange":"Değişim","rt.banner":"{n} nolu fatura için değişim — değişim kredisi: {a}","rt.bannerHint":"Yeni ürünleri ekleyip kaydedin. Fark otomatik tahsil edilir veya iade edilir.","rt.cancelEx":"Değişimi iptal et","rt.needItems":"Değişim için yeni ürün ekleyin (veya «Değişim» yerine «İade» seçin)","rt.wrongBranch":"Değişimi başladığınız şubeden tamamlayın","inv.exchCredit":"Değişim kredisi","inv.payable":"Ödenecek tutar","inv.exchOf":"{n} nolu faturanın değişimi","i.hasReturns":"İadesi olan fatura iptal edilemez","i.exchBlock":"Değişim faturası iptal edilemez","pay.refund":"İadeler","k.refund":"Ödenen iadeler","mv.return":"İade","bk.title":"Otomatik yedekleme (bulut)","bk.hint":"Yönetim uygulaması günün ilk açılışında otomatik çalışır, son 14 günü saklar. Bir gün uygulamayı açmazsanız o gün yedek alınmaz.","bk.now":"Şimdi yedekle","bk.dl":"İndir","bk.ok":"Yedekleme tamamlandı","bk.fail":"Yedekleme başarısız:","bk.last":"Son yedek","bk.none":"Henüz yedek yok","bk.busy":"Yedekleniyor..."
 },
 en:{
+"vc.hint":"Each currency keeps its own accounts, with no conversion between currencies","vc.usd":"Dollar","vc.try":"Turkish lira","vc.eur":"Euro","vc.stockBase":"Stock value (at cost)","vc.salBase":"Salaries are in the base currency","x.cur":"Currency","vc.of":"{c} accounts",
 "lo.refresh":"Firebase refused to renew the login","lo.store":"The phone deleted the login data","lo.noacc":"Account missing or not authorized","lo.err":"Details",
 "dt.label":"📅 Invoice date","dt.done":"Date of invoice {n} changed","dt.bad":"Invalid date","dt.hist":"Date change","dt.future":"The date is in the future, are you sure?",
 "lo.confirm":"Are you sure you want to log out?","lo.why":"Last logout reason","lo.btn":"Logout button pressed","lo.sess":"Session ended by Firebase (not the device)","lo.at":"{d}",
@@ -1028,18 +1031,43 @@ function loginView(){
 }
 
 /* =====================  لوحة التحكم  ===================== */
-function stats(bid){
- const inv=I(bid).filter(i=>!i.cancelled);
- const rtl=RT(bid),rf=rtl.reduce((a,r)=>a+BC(r,r.refund),0),rp=rtl.reduce((a,r)=>a+(+r.profitRev||0),0);
- const total=inv.reduce((a,i)=>a+BC(i,i.total),0)-rf;
- const profit=inv.reduce((a,i)=>a+i.items.reduce((x,l)=>x+(BC(i,l.price)-(+l.cost||0))*l.qty,0)-BC(i,i.discount),0)-rp;
+/* ---------- الحسابات حسب عملة البيع (بدون تحويل) ---------- */
+let vcur=null;
+const isCur=(x,c)=>symOf(x)===c;
+const curName=c=>c==='$'?tt('vc.usd'):c==='₺'?tt('vc.try'):c==='€'?tt('vc.eur'):'';
+function usedCurs(){
+ const set=new Set([baseCur()]),add=x=>{try{set.add(symOf(x))}catch(e){}};
+ Object.keys(S.branches).forEach(id=>{I(id).forEach(add);RT(id).forEach(add);E(id).forEach(add);
+  const B=FIN.loaded&&FIN.B&&FIN.B[id];if(B){(B.inv||[]).forEach(add);(B.ret||[]).forEach(add);(B.exp||[]).forEach(add)}});
+ (FIN.rec||[]).forEach(add);
+ const order=[baseCur(),...CURS];
+ return [...set].sort((a,b)=>{const x=order.indexOf(a),y=order.indexOf(b);return (x<0?99:x)-(y<0?99:y)});
+}
+function viewCur(){
+ const cs=usedCurs();
+ if(vcur&&cs.includes(vcur))return vcur;
+ const cnt={};I(S.cur).filter(i=>!i.cancelled).forEach(i=>{const k=symOf(i);cnt[k]=(cnt[k]||0)+1});
+ const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ return best?best[0]:baseCur();
+}
+function setVcur(c){vcur=c;render()}
+function curTabs(){
+ const cs=usedCurs();if(cs.length<2)return '';const v=viewCur();
+ return `<div class="seg">${cs.map(c=>`<button class="${c===v?'on':''}" onclick="setVcur('${esc(c)}')"><b dir="ltr">${esc(c)}</b> ${esc(curName(c))}</button>`).join('')}</div><div class="sub" style="margin:-8px 2px 14px">${tt('vc.hint')}</div>`;
+}
+function stats(bid,cur){
+ cur=cur||viewCur();
+ const inv=I(bid).filter(i=>!i.cancelled&&isCur(i,cur)),base=cur===baseCur();
+ const rtl=RT(bid).filter(r=>isCur(r,cur)),rf=rtl.reduce((a,r)=>a+(+r.refund||0),0),rp=rtl.reduce((a,r)=>a+(+r.profitRev||0)*rateOf(r),0);
+ const total=inv.reduce((a,i)=>a+(+i.total||0),0)-rf;
+ const profit=inv.reduce((a,i)=>a+(i.items||[]).reduce((x,l)=>x+((+l.price||0)-(+l.cost||0)*rateOf(i))*(+l.qty||0),0)-(+i.discount||0),0)-rp;
  const val=P(bid).reduce((a,p)=>a+p.qty*p.cost,0);
  const low=P(bid).filter(p=>p.qty<=p.min);
- const exp=E(bid).reduce((a,x)=>a+(+x.amount||0),0);
- const sal=isAdmin()?PR(bid).reduce((a,x)=>a+(+x.net||0),0):0;
- const byPay={};inv.forEach(i=>{const k=i.pay||'none';byPay[k]=(byPay[k]||0)+BC(i,i.total)});if(rf)byPay.refund=-rf;
- const byCur={};inv.forEach(i=>{const k=symOf(i);byCur[k]=(byCur[k]||0)+(+i.total||0)});rtl.forEach(r=>{const k=symOf(r);byCur[k]=(byCur[k]||0)-(+r.refund||0)});
- return {inv,total,profit,val,low,count:inv.length,exp,sal,net:profit-exp-sal,byPay,byCur};
+ const exp=E(bid).filter(x=>isCur(x,cur)).reduce((a,x)=>a+(+x.amount||0),0);
+ const sal=isAdmin()&&base?PR(bid).reduce((a,x)=>a+(+x.net||0),0):0;
+ const byPay={};inv.forEach(i=>{const k=i.pay||'none';byPay[k]=(byPay[k]||0)+(+i.total||0)});if(rf)byPay.refund=-rf;
+ const byCur={};I(bid).filter(i=>!i.cancelled).forEach(i=>{const k=symOf(i);byCur[k]=(byCur[k]||0)+(+i.total||0)});RT(bid).forEach(r=>{const k=symOf(r);byCur[k]=(byCur[k]||0)-(+r.refund||0)});
+ return {inv,total,profit,val,low,count:inv.length,exp,sal,net:profit-exp-sal,byPay,byCur,cur};
 }
 function dashSeries(list){
  const now=new Date(),bym=period==='all';
@@ -1048,7 +1076,7 @@ function dashSeries(list){
  else{const b=period==='prev'?new Date(now.getFullYear(),now.getMonth()-1,1):new Date(now.getFullYear(),now.getMonth(),1),n=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();
   for(let d=1;d<=n;d++){keys.push(b.getFullYear()+'-'+String(b.getMonth()+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'));lab.push(String(d))}}
  const m=Object.fromEntries(keys.map(k=>[k,0]));
- list.forEach(i=>{const d=new Date(i.date);if(isNaN(d))return;const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+(bym?'':'-'+String(d.getDate()).padStart(2,'0'));if(k in m)m[k]+=BC(i,(+i.total||0)-(+i.exchangeCredit||0))});
+ list.forEach(i=>{const d=new Date(i.date);if(isNaN(d))return;const BC=(x,v)=>+v||0;const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+(bym?'':'-'+String(d.getDate()).padStart(2,'0'));if(k in m)m[k]+=BC(i,(+i.total||0)-(+i.exchangeCredit||0))});
  return {keys,lab,vals:keys.map(k=>Math.round(m[k]*100)/100)};
 }
 function chartSVG(sr){
@@ -1066,15 +1094,15 @@ function chartSVG(sr){
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" direction="ltr" style="direction:ltr;color:var(--tx);aspect-ratio:${W}/${H}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".38"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${dots}${xl}</svg>`;
 }
 function ringSVG(p,col){const r=46,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));return `<svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="10"/><circle cx="58" cy="58" r="${r}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 58 58)"/><text x="58" y="56" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor">${Math.round(p*100)}%</text><text x="58" y="74" text-anchor="middle" font-size="9.5" fill="var(--mut)">${esc(tt('d.goalDone'))}</text></svg>`}
-function setGoal(){const v=prompt(tt('d.goalAsk',{c:baseCur()}),S.settings.goal||'');if(v===null)return;const n=+String(v).replace(/[^\d.]/g,'')||0;fire(db.doc('settings/company').set({goal:n},{merge:true}))}
+function setGoal(){const c=viewCur(),v=prompt(tt('d.goalAsk',{c}),S.settings.goalCur===c?(S.settings.goal||''):'');if(v===null)return;const n=+String(v).replace(/[^\d.]/g,'')||0;fire(db.doc('settings/company').set({goal:n,goalCur:c},{merge:true}))}
 function dashView(){
- const s=stats(S.cur),cur=baseCur(),inv=s.inv;
+ const s=stats(S.cur),cur=s.cur,inv=s.inv,gcur=S.settings.goalCur||baseCur();
  const pcs=inv.reduce((a,i)=>a+(i.items||[]).reduce((x,l)=>x+(+l.qty||0),0),0);
  const avg=inv.length?s.total/inv.length:0,mg=s.total>0?Math.round(s.profit/s.total*100):0;
  const sr=dashSeries(inv);
  // goal (current month)
  const now=new Date(),mStart=new Date(now.getFullYear(),now.getMonth(),1),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=dim-now.getDate()+1;
- const mSales=I(S.cur).filter(i=>!i.cancelled&&new Date(i.date)>=mStart).reduce((a,i)=>a+BC(i,(+i.total||0)-(+i.exchangeCredit||0)),0);
+ const mSales=I(S.cur).filter(i=>!i.cancelled&&isCur(i,gcur)&&new Date(i.date)>=mStart).reduce((a,i)=>a+(+i.total||0)-(+i.exchangeCredit||0),0);
  const goal=+S.settings.goal||0,gp=goal?mSales/goal:0,rem=Math.max(0,goal-mSales);
  // by size
  const SC={'10_15':'#3b82f6','2_11':'#e3a43a','6_10':'#2dd4bf','':'#94a3b8'},bys={};
@@ -1084,7 +1112,7 @@ function dashView(){
  const recent=I(S.cur).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,6);
  const low=s.low.slice(0,6);
  const mny=v=>`${num(Math.round(v*100)/100)} <span style="font-size:.6em;color:var(--mut)">${esc(cur)}</span>`;
- return `<div class="dgrid">
+ return curTabs()+`<div class="dgrid">
  <section class="glass s8">
   <div class="kpis">
    <div class="kpi"><div class="l">${tt('d.sales',{p:periodLabel()})}</div><div class="v">${mny(s.total)}</div><div class="h"><span class="chip nt">${num(s.count)}</span>${tt('d.count')}</div></div>
@@ -1096,7 +1124,7 @@ function dashView(){
  </section>
  <section class="glass s4">
   <div class="hdr"><div><h3>${tt('d.goal')}</h3><div class="sub">${tt('d.daysLeft',{n:left})}</div></div>${isAdmin()?`<button class="ib" title="${tt('d.goalSet')}" onclick="setGoal()">${ico('edit')}</button>`:''}</div>
-  ${goal?`<div class="ring">${ringSVG(gp,'#3b82f6')}<div class="kv"><div><span>${tt('d.goal')}</span><b>${num(goal)} ${esc(cur)}</b></div><div><span>${tt('d.goalDone')}</span><b>${num(Math.round(mSales))} ${esc(cur)}</b></div><div><span>${tt('d.goalLeft')}</span><b>${num(Math.round(rem))} ${esc(cur)}</b></div><div><span>${tt('d.goalPace')}</span><b>${num(Math.ceil(rem/Math.max(1,left)))} ${esc(cur)}</b></div></div></div>`
+  ${goal?`<div class="ring">${ringSVG(gp,'#3b82f6')}<div class="kv"><div><span>${tt('d.goal')}</span><b>${num(goal)} ${esc(gcur)}</b></div><div><span>${tt('d.goalDone')}</span><b>${num(Math.round(mSales))} ${esc(gcur)}</b></div><div><span>${tt('d.goalLeft')}</span><b>${num(Math.round(rem))} ${esc(gcur)}</b></div><div><span>${tt('d.goalPace')}</span><b>${num(Math.ceil(rem/Math.max(1,left)))} ${esc(gcur)}</b></div></div></div>`
    :`<div class="empty">${tt('d.goalNone')}${isAdmin()?`<div style="margin-top:10px"><button class="b sm" onclick="setGoal()">${tt('d.goalSet')}</button></div>`:''}</div>`}
   <div style="height:14px"></div>
   <div class="hdr"><h3>${tt('d.bySize')}</h3><span class="sub">${num(tp===1&&!sz.length?0:tp)} ${tt('d.pcs')}</span></div>
@@ -1115,13 +1143,13 @@ function dashView(){
   <div class="hdr"><h3>${tt('d.money')}</h3><span class="sub">${periodLabel()}</span></div>
   <div class="ring" style="display:block">
    <div class="kv">
-    <div><span>${tt('d.exp')}</span><b>${money(s.exp)}</b></div>
-    ${isAdmin()?`<div><span>${tt('d.sal')}</span><b>${money(s.sal)}</b></div><div><span>${tt('d.net')}</span><b style="color:${s.net<0?'var(--bad)':'var(--ok)'}">${money(s.net)}</b></div>`:''}
-    <div><span>${tt('d.stock')}</span><b>${money(s.val)}</b></div>
+    <div><span>${tt('d.exp')}</span><b>${moneyC(s.exp,cur)}</b></div>
+    ${isAdmin()?`<div><span>${tt('d.sal')}</span><b>${moneyC(s.sal,cur)}</b></div><div><span>${tt('d.net')}</span><b style="color:${s.net<0?'var(--bad)':'var(--ok)'}">${moneyC(s.net,cur)}</b></div>`:''}
+    <div><span>${tt('vc.stockBase')}</span><b>${moneyC(s.val,baseCur())}</b></div>
    </div>
   </div>
   ${Object.keys(s.byCur).length?`<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">${Object.entries(s.byCur).map(([k,v])=>`<span class="pill">${moneyC(v,k)}</span>`).join('')}</div>`:''}
-  ${Object.keys(s.byPay).length?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${Object.entries(s.byPay).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill" style="font-size:11.5px">${esc(payName(k))}: ${money(v)}</span>`).join('')}</div>`:''}
+  ${Object.keys(s.byPay).length?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${Object.entries(s.byPay).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill" style="font-size:11.5px">${esc(payName(k))}: ${moneyC(v,cur)}</span>`).join('')}</div>`:''}
  </section>
  </div>`;
 }
@@ -1928,18 +1956,20 @@ async function cancelInv(bid,id){
 /* =====================  المصاريف  ===================== */
 function expView(){
  const list=E(S.cur).slice().sort((a,b)=>b.date.localeCompare(a.date));
- const tot=list.reduce((a,x)=>a+(+x.amount||0),0);
- const by={};list.forEach(x=>by[x.category]=(by[x.category]||0)+(+x.amount||0));
+ const tot={};list.forEach(x=>{const c=symOf(x);tot[c]=(tot[c]||0)+(+x.amount||0)});
+ const by={};list.forEach(x=>{const k=x.category+'|'+symOf(x);by[k]=(by[k]||0)+(+x.amount||0)});
+ const totTxt=Object.entries(tot).map(([c,v])=>moneyC(v,c)).join(' · ')||moneyC(0,baseCur());
  return `<div class="card"><h3>${tt('x.add')} — ${esc(bname(S.cur))}</h3><div class="row">
   <div><label>${tt('x.date')}</label><input id="xd" type="date" value="${todayStr()}"></div>
   <div><label>${tt('x.cat')}</label><select id="xc">${CATS.map(c=>`<option value="${c}">${tt('cat.'+c)}</option>`).join('')}</select></div>
   <div><label>${tt('x.amount')}</label><input id="xa" type="number" min="0" step="any"></div>
+  <div><label>${tt('x.cur')}</label><select id="xcu">${curList().map(c=>`<option value="${esc(c)}" ${c===viewCur()?'selected':''}>${esc(c)} ${esc(curName(c))}</option>`).join('')}</select></div>
   <div><label>${tt('x.note')}</label><input id="xn"></div>
   <div><button class="b g" onclick="addExp()">${tt('btn.add')}</button></div></div></div>
- <div class="card"><h3>${tt('x.list',{p:periodLabel(),t:money(tot)})} ${exBtns('exp')}</h3>
- ${Object.keys(by).length?'<p>'+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill">${esc(catName(k))}: ${money(v)}</span>`).join(' ')+'</p>':''}
+ <div class="card"><h3>${tt('x.list',{p:periodLabel(),t:totTxt})} ${exBtns('exp')}</h3>
+ ${Object.keys(by).length?'<p>'+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill">${esc(catName(k.split('|')[0]))}: ${moneyC(v,k.split('|')[1])}</span>`).join(' ')+'</p>':''}
  <table><tr><th>${tt('x.date')}</th><th>${tt('x.cat')}</th><th>${tt('x.amount')}</th><th>${tt('x.note')}</th><th>${tt('th.by')}</th>${isAdmin()?'<th></th>':''}</tr>
- ${list.map(x=>`<tr><td>${dshort(x.date)}</td><td>${esc(catName(x.category))}</td><td>${money(x.amount)}</td><td>${esc(x.note)}</td><td>${esc(x.by)}</td>${isAdmin()?`<td><button class="b r sm" onclick="delExp('${x.id}')">${tt('btn.delete')}</button></td>`:''}</tr>`).join('')||`<tr><td colspan="6">${tt('x.empty')}</td></tr>`}</table></div>`;
+ ${list.map(x=>`<tr><td>${dshort(x.date)}</td><td>${esc(catName(x.category))}</td><td>${moneyC(x.amount,symOf(x))}</td><td>${esc(x.note)}</td><td>${esc(x.by)}</td>${isAdmin()?`<td><button class="b r sm" onclick="delExp('${x.id}')">${tt('btn.delete')}</button></td>`:''}</tr>`).join('')||`<tr><td colspan="6">${tt('x.empty')}</td></tr>`}</table></div>`;
 }
 function addExp(){
  const g=id=>document.getElementById(id).value;
@@ -1947,13 +1977,13 @@ function addExp(){
  const ds=g('xd');if(!ds)return alert(tt('x.pickDate'));
  const [y,m,d]=ds.split('-').map(Number);
  const date=new Date(y,m-1,d,12).toISOString(),bid=S.cur,[from,to]=range();
- fire(db.collection(`branches/${bid}/expenses`).add({date,category:g('xc'),amount:amt,note:g('xn').trim(),by:me.email,branch:bid}));
+ fire(db.collection(`branches/${bid}/expenses`).add({date,category:g('xc'),amount:amt,currency:g('xcu')||baseCur(),note:g('xn').trim(),by:me.email,branch:bid}));
  document.getElementById('xa').value='';document.getElementById('xn').value='';
  if((from&&date<from)||(to&&date>=to))alert(tt('x.outPeriod'));
 }
 function delExp(id){
  const x=E(S.cur).find(e=>e.id==id);if(!x)return;
- if(confirm(tt('x.delConfirm',{c:catName(x.category),a:num(x.amount)})))fire(db.doc(`branches/${S.cur}/expenses/${id}`).delete());
+ if(confirm(tt('x.delConfirm',{c:catName(x.category),a:num(x.amount)+' '+symOf(x)})))fire(db.doc(`branches/${S.cur}/expenses/${id}`).delete());
 }
 
 /* =====================  الموظفون والرواتب (للإدارة فقط)  ===================== */
@@ -2029,11 +2059,11 @@ function delPay(id){
 
 /* =====================  كل الفروع  ===================== */
 function allView(){
- const ids=Object.keys(S.branches).sort();
+ const ids=Object.keys(S.branches).sort(),cur=viewCur();
  let tot=0,pr=0,val=0,cnt=0,lw=0,te=0,ts=0,tn=0;
  const rows=ids.map(id=>{
   const s=stats(id);tot+=s.total;pr+=s.profit;val+=s.val;cnt+=s.count;lw+=s.low.length;te+=s.exp;ts+=s.sal;tn+=s.net;
-  return `<tr><td>${esc(bname(id))}</td><td>${s.count}</td><td>${money(s.total)}</td><td>${money(s.profit)}</td><td>${money(s.exp)}</td><td>${money(s.sal)}</td><td style="color:${s.net<0?'#c0392b':'#2e8b57'}"><b>${money(s.net)}</b></td><td>${money(s.val)}</td><td class="${s.low.length?'low':''}">${s.low.length}</td></tr>`}).join('');
+  return `<tr><td>${esc(bname(id))}</td><td>${s.count}</td><td>${moneyC(s.total,cur)}</td><td>${moneyC(s.profit,cur)}</td><td>${moneyC(s.exp,cur)}</td><td>${moneyC(s.sal,cur)}</td><td style="color:${s.net<0?'#c0392b':'#2e8b57'}"><b>${moneyC(s.net,cur)}</b></td><td>${moneyC(s.val,cur)}</td><td class="${s.low.length?'low':''}">${s.low.length}</td></tr>`}).join('');
  const cm={};ids.forEach(id=>E(id).forEach(x=>{(cm[x.category]=cm[x.category]||{})[id]=(cm[x.category][id]||0)+(+x.amount||0)}));
  const pm={};ids.forEach(id=>I(id).filter(i=>!i.cancelled).forEach(i=>{const k=i.pay||'none';(pm[k]=pm[k]||{})[id]=(pm[k][id]||0)+i.total}));
  ids.forEach(id=>{const rf=RT(id).reduce((a,r)=>a+(+r.refund||0),0);if(rf)(pm.refund=pm.refund||{})[id]=-rf});
@@ -2041,11 +2071,11 @@ function allView(){
  ids.forEach(id=>P(id).forEach(p=>{const k=p.name.trim().toLowerCase();(map[k]=map[k]||{name:p.name,q:{}}).q[id]=p}));
  const items=Object.values(map).sort(byName);
  return `<div class="card"><h3>${tt('a.title',{p:periodLabel()})}</h3><table><tr><th>${tt('th.branch')}</th><th>${tt('th.invoices')}</th><th>${tt('th.sales')}</th><th>${tt('th.profit')}</th><th>${tt('th.exp')}</th><th>${tt('th.sal')}</th><th>${tt('th.netProfit')}</th><th>${tt('th.stockVal')}</th><th>${tt('th.lowCount')}</th></tr>${rows}
- <tr><th>${tt('th.total')}</th><th>${cnt}</th><th>${money(tot)}</th><th>${money(pr)}</th><th>${money(te)}</th><th>${money(ts)}</th><th style="color:${tn<0?'#c0392b':'#2e8b57'}">${money(tn)}</th><th>${money(val)}</th><th>${lw}</th></tr></table></div>
+ <tr><th>${tt('th.total')}</th><th>${cnt}</th><th>${moneyC(tot,cur)}</th><th>${moneyC(pr,cur)}</th><th>${moneyC(te,cur)}</th><th>${moneyC(ts,cur)}</th><th style="color:${tn<0?'#c0392b':'#2e8b57'}">${moneyC(tn,cur)}</th><th>${moneyC(val,cur)}</th><th>${lw}</th></tr></table></div>
  <div class="card"><h3>${tt('a.cats',{p:periodLabel()})}</h3><table><tr><th>${tt('x.cat')}</th>${ids.map(id=>`<th>${esc(bname(id))}</th>`).join('')}<th>${tt('th.sum')}</th></tr>
- ${Object.keys(cm).sort().map(c=>`<tr><td>${esc(catName(c))}</td>${ids.map(id=>`<td>${cm[c][id]?money(cm[c][id]):'—'}</td>`).join('')}<td><b>${money(ids.reduce((a,id)=>a+(cm[c][id]||0),0))}</b></td></tr>`).join('')||`<tr><td colspan="${ids.length+2}">${tt('a.noExp')}</td></tr>`}</table></div>
+ ${Object.keys(cm).sort().map(c=>`<tr><td>${esc(catName(c))}</td>${ids.map(id=>`<td>${cm[c][id]?moneyC(cm[c][id],cur):'—'}</td>`).join('')}<td><b>${moneyC(ids.reduce((a,id)=>a+(cm[c][id]||0),0),cur)}</b></td></tr>`).join('')||`<tr><td colspan="${ids.length+2}">${tt('a.noExp')}</td></tr>`}</table></div>
  <div class="card"><h3>${tt('d.byPay',{p:periodLabel()})}</h3><table><tr><th>${tt('th.pay')}</th>${ids.map(id=>`<th>${esc(bname(id))}</th>`).join('')}<th>${tt('th.sum')}</th></tr>
- ${Object.keys(pm).sort().map(k=>`<tr><td>${esc(payName(k))}</td>${ids.map(id=>`<td>${pm[k][id]?money(pm[k][id]):'—'}</td>`).join('')}<td><b>${money(ids.reduce((a,id)=>a+(pm[k][id]||0),0))}</b></td></tr>`).join('')||`<tr><td colspan="${ids.length+2}">${tt('i.empty')}</td></tr>`}</table></div>
+ ${Object.keys(pm).sort().map(k=>`<tr><td>${esc(payName(k))}</td>${ids.map(id=>`<td>${pm[k][id]?moneyC(pm[k][id],cur):'—'}</td>`).join('')}<td><b>${moneyC(ids.reduce((a,id)=>a+(pm[k][id]||0),0),cur)}</b></td></tr>`).join('')||`<tr><td colspan="${ids.length+2}">${tt('i.empty')}</td></tr>`}</table></div>
  <div class="card"><h3>${tt('a.stock')}</h3><table><tr><th>${tt('th.item')}</th>${ids.map(id=>`<th>${esc(bname(id))}</th>`).join('')}<th>${tt('th.sum')}</th></tr>
  ${items.map(it=>`<tr><td>${esc(it.name)}</td>${ids.map(id=>{const p=it.q[id];return p?`<td class="${p.qty<=p.min?'low':''}">${num(p.qty)}</td>`:'<td>—</td>'}).join('')}<td><b>${num(ids.reduce((a,id)=>a+(it.q[id]?it.q[id].qty:0),0))}</b></td></tr>`).join('')||`<tr><td colspan="${ids.length+2}">${tt('a.noItems')}</td></tr>`}</table></div>`;
 }
@@ -2081,20 +2111,21 @@ async function loadFin(){
  return FIN.p;
 }
 function finLoading(){return `<div class="card">${tt('loading.fin')}</div>`}
-function finCalc(){
+function finCalc(cur){
+ cur=cur||viewCur();const base=cur===baseCur();
  const ids=Object.keys(S.branches).sort(),ev=[];
- const open=+((S.settings.fin||{}).openCash)||0;
+ const open=base?+((S.settings.fin||{}).openCash)||0:0;
  ids.forEach(id=>{
   const B=FB(id),days={};
-  B.inv.filter(i=>!i.cancelled&&i.pay!=='credit').forEach(i=>{const k=ld(i.date);const d=days[k]=days[k]||{n:0,t:0};d.n++;d.t+=BC(i,(+i.total||0)-(+i.exchangeCredit||0))});
+  B.inv.filter(i=>!i.cancelled&&i.pay!=='credit'&&isCur(i,cur)).forEach(i=>{const k=ld(i.date);const d=days[k]=days[k]||{n:0,t:0};d.n++;d.t+=(+i.total||0)-(+i.exchangeCredit||0)});
   Object.keys(days).forEach(k=>ev.push({date:noon(k),branch:id,kind:'sales',amt:days[k].t,desc:tt('rp.salesDay',{n:days[k].n})}));
-  B.ret.filter(r=>(+r.cashOut||0)>0).forEach(r=>ev.push({date:r.date,branch:id,kind:'refund',amt:-BC(r,r.cashOut),desc:(r.invoiceNo||'')+(r.customer?' · '+r.customer:'')}));
-  B.exp.forEach(x=>ev.push({date:x.date,branch:id,kind:'exp',amt:-(+x.amount||0),desc:catName(x.category)+(x.note?' — '+x.note:'')}));
-  B.pr.forEach(x=>ev.push({date:x.date,branch:id,kind:'sal',amt:-(+x.net||0),desc:(x.name||'')+' · '+(x.month||'')}));
-  B.pur.filter(p=>!p.cancelled&&(+p.paid||0)>0).forEach(p=>ev.push({date:p.date,branch:id,kind:'purchase',amt:-(+p.paid||0),desc:'P'+p.no+' · '+(p.supplierName||'')}));
+  B.ret.filter(r=>(+r.cashOut||0)>0&&isCur(r,cur)).forEach(r=>ev.push({date:r.date,branch:id,kind:'refund',amt:-(+r.cashOut||0),desc:(r.invoiceNo||'')+(r.customer?' · '+r.customer:'')}));
+  B.exp.filter(x=>isCur(x,cur)).forEach(x=>ev.push({date:x.date,branch:id,kind:'exp',amt:-(+x.amount||0),desc:catName(x.category)+(x.note?' — '+x.note:'')}));
+  if(base)B.pr.forEach(x=>ev.push({date:x.date,branch:id,kind:'sal',amt:-(+x.net||0),desc:(x.name||'')+' · '+(x.month||'')}));
+  if(base)B.pur.filter(p=>!p.cancelled&&(+p.paid||0)>0).forEach(p=>ev.push({date:p.date,branch:id,kind:'purchase',amt:-(+p.paid||0),desc:'P'+p.no+' · '+(p.supplierName||'')}));
  });
- FIN.pay.forEach(x=>ev.push({date:x.date,branch:'',kind:'suppay',amt:-(+x.amount||0),desc:(x.supplierName||'')+(x.note?' — '+x.note:'')}));
- FIN.rec.forEach(x=>ev.push({date:x.date,branch:'',kind:'collect',amt:+x.amount||0,desc:(x.customer||'')+(x.note?' — '+x.note:'')}));
+ if(base)FIN.pay.forEach(x=>ev.push({date:x.date,branch:'',kind:'suppay',amt:-(+x.amount||0),desc:(x.supplierName||'')+(x.note?' — '+x.note:'')}));
+ FIN.rec.filter(x=>isCur(x,cur)).forEach(x=>ev.push({date:x.date,branch:'',kind:'collect',amt:+x.amount||0,desc:(x.customer||'')+(x.note?' — '+x.note:'')}));
  ev.sort((a,b)=>a.date.localeCompare(b.date));
  const from=repFrom?dayISO(repFrom):'',to=repTo?dayISO(repTo,true):'9999';
  const cashNow=open+ev.reduce((a,e)=>a+e.amt,0);
@@ -2109,19 +2140,19 @@ function finCalc(){
   return {s,opening,total,paid,sp,bal:opening+total-paid-sp};
  });
  const m={},nameKey={};
- FIN.cust.forEach(c=>{const k=ckey(c.name,c.phone);m[k]={key:k,id:c.id,name:c.name,phone:c.phone||'',address:c.address||'',note:c.note||'',opening:+c.opening||0,credit:0,col:0,ev:[]};if(!c.phone)nameKey[String(c.name).trim().toLowerCase()]=k});
+ FIN.cust.forEach(c=>{const k=ckey(c.name,c.phone);m[k]={key:k,id:c.id,name:c.name,phone:c.phone||'',address:c.address||'',note:c.note||'',opening:base?+c.opening||0:0,credit:0,col:0,ev:[]};if(!c.phone)nameKey[String(c.name).trim().toLowerCase()]=k});
  const pick=(n,ph)=>{const k=ckey(n,ph);if(m[k])return k;if(!ph){const nk=nameKey[String(n||'').trim().toLowerCase()];if(nk)return nk}return k};
  const ent=(k,n,ph)=>m[k]=m[k]||{key:k,id:'',name:n,phone:ph||'',address:'',note:'',opening:0,credit:0,col:0,ev:[]};
- const invDesc=i=>{const pcs=(i.items||[]).reduce((a,l)=>a+(+l.qty||0),0);return tt('cs.inv',{n:(i.pre||'')+i.no})+' · '+tt('cs.pcs',{n:num(pcs)})+(+i.boxes>0?' · '+num(+i.boxes)+' '+tt('bx.unit'):'')+(symOf(i)!==baseCur()?' · '+num(i.total)+' '+symOf(i):'')};
- ids.forEach(id=>FB(id).inv.filter(i=>!i.cancelled&&i.pay==='credit').forEach(i=>{const k=pick(i.customer,i.customerPhone),e=ent(k,i.customer,i.customerPhone),v=BC(i,(+i.total||0)-(+i.exchangeCredit||0));e.credit+=v;e.ev.push({date:i.date,desc:invDesc(i),dr:v,cr:0,inv:1,bx:+i.boxes||0})}));
- ids.forEach(id=>FB(id).inv.filter(i=>!i.cancelled&&i.pay!=='credit'&&String(i.customer||'').trim()).forEach(i=>{const k=pick(i.customer,i.customerPhone),e=ent(k,i.customer,i.customerPhone),v=BC(i,(+i.total||0)-(+i.exchangeCredit||0));e.ev.push({date:i.date,desc:invDesc(i),dr:v,cr:0,inv:1,bx:+i.boxes||0},{date:i.date,desc:tt('cs.paidNow',{p:payName(i.pay||'none')}),dr:0,cr:v})}));
- ids.forEach(id=>FB(id).ret.filter(r=>(+r.accountCredit||0)>0).forEach(r=>{const k=pick(r.customer,r.customerPhone),e=ent(k,r.customer,r.customerPhone),v=BC(r,r.accountCredit);e.credit-=v;e.ev.push({date:r.date,desc:tt('cs.ret',{n:r.invoiceNo||''}),dr:0,cr:v})}));
- ids.forEach(id=>FB(id).ret.filter(r=>(+r.cashOut||0)>0&&String(r.customer||'').trim()).forEach(r=>{const k=pick(r.customer,r.customerPhone);if(!m[k])return;const v=BC(r,r.cashOut);m[k].ev.push({date:r.date,desc:tt('cs.ret',{n:r.invoiceNo||''}),dr:0,cr:v},{date:r.date,desc:tt('cs.refund'),dr:v,cr:0})}));
- FIN.rec.forEach(r=>{const k=m[r.ckey]?r.ckey:pick(r.customer,r.phone),e=ent(k,r.customer,r.phone);e.col+=+r.amount||0;e.ev.push({date:r.date,desc:tt('cs.col')+' ('+payName(r.method||'cash')+')'+(r.note?' — '+r.note:''),dr:0,cr:+r.amount||0})});
- const recs=Object.values(m).map(c=>({...c,bal:c.opening+c.credit-c.col})).sort((a,b)=>b.bal-a.bal);
- const stock=ids.reduce((a,id)=>a+P(id).reduce((x,p)=>x+(+p.qty||0)*(+p.cost||0),0),0);
+ const invDesc=i=>{const pcs=(i.items||[]).reduce((a,l)=>a+(+l.qty||0),0);return tt('cs.inv',{n:(i.pre||'')+i.no})+' · '+tt('cs.pcs',{n:num(pcs)})+(+i.boxes>0?' · '+num(+i.boxes)+' '+tt('bx.unit'):'')+''};
+ ids.forEach(id=>FB(id).inv.filter(i=>!i.cancelled&&i.pay==='credit'&&isCur(i,cur)).forEach(i=>{const k=pick(i.customer,i.customerPhone),e=ent(k,i.customer,i.customerPhone),v=((+i.total||0)-(+i.exchangeCredit||0));e.credit+=v;e.ev.push({date:i.date,desc:invDesc(i),dr:v,cr:0,inv:1,bx:+i.boxes||0})}));
+ ids.forEach(id=>FB(id).inv.filter(i=>!i.cancelled&&i.pay!=='credit'&&isCur(i,cur)&&String(i.customer||'').trim()).forEach(i=>{const k=pick(i.customer,i.customerPhone),e=ent(k,i.customer,i.customerPhone),v=((+i.total||0)-(+i.exchangeCredit||0));e.ev.push({date:i.date,desc:invDesc(i),dr:v,cr:0,inv:1,bx:+i.boxes||0},{date:i.date,desc:tt('cs.paidNow',{p:payName(i.pay||'none')}),dr:0,cr:v})}));
+ ids.forEach(id=>FB(id).ret.filter(r=>(+r.accountCredit||0)>0&&isCur(r,cur)).forEach(r=>{const k=pick(r.customer,r.customerPhone),e=ent(k,r.customer,r.customerPhone),v=+r.accountCredit||0;e.credit-=v;e.ev.push({date:r.date,desc:tt('cs.ret',{n:r.invoiceNo||''}),dr:0,cr:v})}));
+ ids.forEach(id=>FB(id).ret.filter(r=>(+r.cashOut||0)>0&&isCur(r,cur)&&String(r.customer||'').trim()).forEach(r=>{const k=pick(r.customer,r.customerPhone);if(!m[k])return;const v=+r.cashOut||0;m[k].ev.push({date:r.date,desc:tt('cs.ret',{n:r.invoiceNo||''}),dr:0,cr:v},{date:r.date,desc:tt('cs.refund'),dr:v,cr:0})}));
+ FIN.rec.filter(r=>isCur(r,cur)).forEach(r=>{const k=m[r.ckey]?r.ckey:pick(r.customer,r.phone),e=ent(k,r.customer,r.phone);e.col+=+r.amount||0;e.ev.push({date:r.date,desc:tt('cs.col')+' ('+payName(r.method||'cash')+')'+(r.note?' — '+r.note:''),dr:0,cr:+r.amount||0})});
+ const recs=Object.values(m).filter(c=>c.ev.length||Math.abs(c.opening)>0.005||(base&&c.id)).map(c=>({...c,bal:c.opening+c.credit-c.col})).sort((a,b)=>b.bal-a.bal);
+ const stock=!base?0:ids.reduce((a,id)=>a+P(id).reduce((x,p)=>x+(+p.qty||0)*(+p.cost||0),0),0);
  const recv=recs.reduce((a,c)=>a+c.bal,0),payb=pays.reduce((a,p)=>a+p.bal,0);
- return {ids,ev,inR,open,openAt,cashNow,byKind,net,close:openAt+net,pays,recs,stock,recv,payb,assets:cashNow+stock+recv,equity:cashNow+stock+recv-payb};
+ return {ids,ev,inR,open,openAt,cashNow,byKind,net,close:openAt+net,pays,recs,stock,recv,payb,assets:cashNow+stock+recv,equity:cashNow+stock+recv-payb,cur,base};
 }
 /* ---------- موردون ---------- */
 function addSup(){
@@ -2244,24 +2275,24 @@ function addCollect(){
  const amt=+g('dc_a');if(!(amt>0))return alert(tt('x.badAmount'));
  if(!g('dc_d'))return alert(tt('x.pickDate'));
  dtc='';
- fire(db.collection('customerReceipts').add({ckey:c.key,customer:c.name,phone:c.phone,amount:amt,date:noon(g('dc_d')),method:g('dc_m'),note:g('dc_t').trim(),by:me.email}).then(loadFin));
+ fire(db.collection('customerReceipts').add({ckey:c.key,customer:c.name,phone:c.phone,amount:amt,currency:F.cur,date:noon(g('dc_d')),method:g('dc_m'),note:g('dc_t').trim(),by:me.email}).then(loadFin));
 }
 function delCollect(id){
  const x=FIN.rec.find(r=>r.id===id);if(!x)return;
- if(confirm(tt('dc.delConfirm',{n:x.customer,a:num(x.amount)})))fire(db.doc('customerReceipts/'+id).delete().then(loadFin));
+ if(confirm(tt('dc.delConfirm',{n:x.customer,a:num(x.amount)+' '+symOf(x)})))fire(db.doc('customerReceipts/'+id).delete().then(loadFin));
 }
 /* ---------- التقارير: بناء ---------- */
 function repRange(){return tt('rp.range',{a:repFrom?dshort(dayISO(repFrom)):'…',b:repTo?dshort(dayISO(repTo)):'…'})}
 function makeRep(kind){
  const F=['buy','debt','rep','bal','cash','pay','rec','pur','all'].includes(kind)?finCalc():null;
- const cur=S.settings.currency||'';
+ const cur=F?F.cur:viewCur();
  const R=(title,sections)=>({title,sections});
- const bal=()=>R(tt('rp.bal'),[
-  {name:tt('rp.assets'),head:[tt('th.item'),tt('th.sum')+' ('+cur+')'],rows:[[tt('rp.cashBal'),F.cashNow],[tt('rp.inv'),F.stock],[tt('rp.recv'),F.recv],[tt('rp.totA'),F.assets]],bold:[3]},
+ const bal=()=>R(tt('rp.bal')+' — '+cur,[
+  {name:tt('rp.assets'),head:[tt('th.item'),tt('th.sum')+' ('+cur+')'],rows:F.base?[[tt('rp.cashBal'),F.cashNow],[tt('rp.inv'),F.stock],[tt('rp.recv'),F.recv],[tt('rp.totA'),F.assets]]:[[tt('rp.cashBal'),F.cashNow],[tt('rp.recv'),F.recv],[tt('rp.totA'),F.assets]],bold:[F.base?3:2]},
   {name:tt('rp.equity'),head:[tt('th.item'),tt('th.sum')+' ('+cur+')'],rows:[[tt('rp.equity'),F.equity]],bold:[0]}]);
  const cash=()=>{
   const inf=F.byKind.sales+F.byKind.collect,out=-(F.byKind.purchase+F.byKind.suppay+F.byKind.exp+F.byKind.sal+F.byKind.refund);
-  return R(tt('rp.cash')+' — '+repRange(),[
+  return R(tt('rp.cash')+' ('+cur+') — '+repRange(),[
    {name:tt('rp.cash'),head:[tt('th.item'),tt('th.sum')+' ('+cur+')'],rows:[
     [tt('rp.open'),F.openAt],[tt('rp.inflow'),''],[' '+tt('k.sales'),F.byKind.sales],[' '+tt('k.collect'),F.byKind.collect],[tt('rp.totIn'),inf],
     [tt('rp.outflow'),''],[' '+tt('k.exp'),-F.byKind.exp],[' '+tt('k.sal'),-F.byKind.sal],[' '+tt('k.refund'),-F.byKind.refund],[tt('rp.totOut'),out],
@@ -2269,7 +2300,7 @@ function makeRep(kind){
    {name:tt('rp.ledger'),head:[tt('th.date'),tt('th.branch'),tt('th.type'),tt('th.desc'),tt('th.in'),tt('th.out')],rows:F.inR.map(e=>[dshort(e.date),e.branch?bname(e.branch):'—',tt('k.'+e.kind),e.desc,e.amt>0?e.amt:'',e.amt<0?-e.amt:''])}]);
  };
  const pay=()=>R(tt('dt.pay'),[{name:tt('dt.pay'),head:[tt('sup.name'),tt('sup.phone'),tt('sup.open'),tt('dt.purchases'),tt('dt.paidTotal'),tt('dt.owed')],rows:F.pays.map(p=>[p.s.name,p.s.phone||'',p.opening,p.total,p.paid+p.sp,p.bal]).concat([[tt('th.total'),'','','','',F.payb]]),bold:[F.pays.length]}]);
- const rec=()=>R(tt('dt.rec'),[{name:tt('dt.rec'),head:[tt('dt.customer'),tt('sup.phone'),tt('cu.address'),tt('cu.open'),tt('dt.credit'),tt('dt.collected'),tt('dt.owed')],rows:F.recs.map(c=>[c.name,c.phone,c.address,c.opening,c.credit,c.col,c.bal]).concat([[tt('th.total'),'','','','','',F.recv]]),bold:[F.recs.length]}]);
+ const rec=()=>R(tt('dt.rec')+' — '+cur,[{name:tt('dt.rec'),head:[tt('dt.customer'),tt('sup.phone'),tt('cu.address'),tt('cu.open'),tt('dt.credit'),tt('dt.collected'),tt('dt.owed')],rows:F.recs.map(c=>[c.name,c.phone,c.address,c.opening,c.credit,c.col,c.bal]).concat([[tt('th.total'),'','','','','',F.recv]]),bold:[F.recs.length]}]);
  const pur=()=>{
   const rows=[];F.ids.forEach(id=>FB(id).pur.forEach(p=>rows.push({...p,bid:id})));
   rows.sort((a,b)=>b.date.localeCompare(a.date));
@@ -2281,23 +2312,23 @@ function makeRep(kind){
  if(kind==='pay')return pay();
  if(kind==='rec')return rec();
  if(kind==='pur')return pur();
- if(kind==='all')return R(tt('rp.all'),[...bal().sections,...cash().sections.slice(0,1),...rec().sections,cash().sections[1]]);
+ if(kind==='all')return R(tt('rp.all')+' — '+cur,[...bal().sections,...cash().sections.slice(0,1),...rec().sections,cash().sections[1]]);
  if(kind==='invd'||kind==='invall'){
   const ids=kind==='invall'?Object.keys(S.branches).sort():[S.cur];
   const head=[tt('th.no'),tt('th.date'),tt('th.customer'),tt('s.phone'),tt('th.item'),tt('th.code'),tt('pu.color'),tt('th.qty'),tt('th.price'),tt('th.sum'),tt('s.discount'),tt('th.total'),tt('th.cur'),tt('th.pay'),tt('th.by'),tt('th.status')];
   return R(tt('i.title')+' ('+periodLabel()+')',ids.map(id=>{
-   const rows=[];let tot=0;
+   const rows=[];const tot={};
    I(id).slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(i=>{
     const no=(i.pre||'')+i.no,st=i.cancelled?tt('inv.cancelled'):'';
     const its=(i.items&&i.items.length)?i.items:[{}];
     its.forEach((l,n)=>{
      const lt=(+l.qty||0)*(+l.price||0);
-     if(!i.cancelled)tot+=BC(i,lt);
+     if(!i.cancelled)tot[symOf(i)]=(tot[symOf(i)]||0)+lt;
      rows.push([no,dshort(i.date),i.customer||'',i.customerPhone||'',(l.name||'')+(l.size?' ('+l.size+')':''),l.code||'',l.color||'',+l.qty||0,+l.price||0,lt,n===0?(+i.discount||0):'',n===0?(+i.total||0):'',n===0?symOf(i):'',n===0?payName(i.pay||'none'):'',n===0?(i.seller||i.by||''):'',n===0?st:'']);
     });
    });
-   rows.push([tt('th.total')+' ('+baseCur()+')','','','','','','','','',tot,'','','','','','']);
-   return {name:bname(id),head,rows,bold:[rows.length-1]};
+   const n0=rows.length;Object.entries(tot).forEach(([c,v])=>rows.push([tt('th.total')+' ('+c+')','','','','','','','','',v,'','',c,'','','']));
+   return {name:bname(id),head,rows,bold:rows.map((r,k)=>k).filter(k=>k>=n0)};
   }));
  }
  if(kind==='inv'){
@@ -2307,7 +2338,7 @@ function makeRep(kind){
  }
  if(kind==='exp'){
   const list=E(S.cur).slice().sort((a,b)=>b.date.localeCompare(a.date));
-  return R(tt('tab.exp')+' — '+bname(S.cur)+' ('+periodLabel()+')',[{name:tt('tab.exp'),head:[tt('x.date'),tt('x.cat'),tt('x.amount'),tt('x.note'),tt('th.by')],rows:list.map(x=>[dshort(x.date),catName(x.category),+x.amount||0,x.note||'',x.by||''])}]);
+  return R(tt('tab.exp')+' — '+bname(S.cur)+' ('+periodLabel()+')',[{name:tt('tab.exp'),head:[tt('x.date'),tt('x.cat'),tt('x.amount'),tt('x.cur'),tt('x.note'),tt('th.by')],rows:list.map(x=>[dshort(x.date),catName(x.category),+x.amount||0,symOf(x),x.note||'',x.by||''])}]);
  }
  if(kind==='ret'){
   const list=RT(S.cur).slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -2455,13 +2486,13 @@ function buyView(){
 }
 function debtView(){
  if(!FIN.loaded)return finLoading();
- const F=finCalc(),open=F.recs.filter(c=>c.bal>0.005),ec=editCu?(FIN.cust.find(x=>x.id===editCu)||{}):{};
+ const F=finCalc(),cur=F.cur,open=F.recs.filter(c=>c.bal>0.005),ec=editCu?(FIN.cust.find(x=>x.id===editCu)||{}):{};
  if(dtc&&!open.some(c=>c.key===dtc))dtc='';
- const rcs=FIN.rec.slice().sort((a,b)=>b.date.localeCompare(a.date));
- return `<div class="grid"><div class="stat">${tt('rp.recv')}<b>${money(F.recv)}</b></div></div>
+ const rcs=FIN.rec.filter(x=>isCur(x,cur)).slice().sort((a,b)=>b.date.localeCompare(a.date));
+ return curTabs()+`<div class="grid"><div class="stat">${tt('rp.recv')}<b>${moneyC(F.recv,cur)}</b></div></div>
  <div class="card" style="margin-top:16px"><h3>${tt('dt.rec')} ${exBtns('rec')}</h3>
  <table><tr><th>${tt('dt.customer')}</th><th>${tt('sup.phone')}</th><th>${tt('dt.credit')}</th><th>${tt('dt.collected')}</th><th>${tt('dt.owed')}</th><th></th></tr>
- ${F.recs.map(c=>`<tr><td>${esc(c.name)}${c.address?`<div class="sub">${esc(c.address)}</div>`:''}${c.note?`<div class="sub">${esc(c.note)}</div>`:''}</td><td>${esc(c.phone)}</td><td>${money(c.credit+c.opening)}</td><td>${money(c.col)}</td><td class="${c.bal>0.005?'low':''}"><b>${money(c.bal)}</b></td><td>${`<button class="b sm" style="background:linear-gradient(135deg,#7c3aed,#a855f7)" onclick="csList=finCalc().recs.filter(x=>String(x.name||'').trim());custStmt(csList.findIndex(x=>x.key===${esc(JSON.stringify(c.key))}))">📒 ${tt('cs.btn')}</button> `+(c.bal>0.005?`<button class="b sm" onclick="collectFor('${esc(c.key)}')">${tt('dt.collect')}</button> `:'')}${c.id?`<button class="b s sm" onclick="editCust('${c.id}')">${tt('btn.edit')}</button> <button class="b r sm" onclick="delCust('${c.id}')">${tt('btn.delete')}</button>`:''}</td></tr>`).join('')||`<tr><td colspan="6">${tt('dt.empty')}</td></tr>`}</table></div>
+ ${F.recs.map(c=>`<tr><td>${esc(c.name)}${c.address?`<div class="sub">${esc(c.address)}</div>`:''}${c.note?`<div class="sub">${esc(c.note)}</div>`:''}</td><td>${esc(c.phone)}</td><td>${moneyC(c.credit+c.opening,cur)}</td><td>${moneyC(c.col,cur)}</td><td class="${c.bal>0.005?'low':''}"><b>${moneyC(c.bal,cur)}</b></td><td>${`<button class="b sm" style="background:linear-gradient(135deg,#7c3aed,#a855f7)" onclick="csList=allCusts();custStmt(csList.findIndex(x=>x.key===${esc(JSON.stringify(c.key))}))">📒 ${tt('cs.btn')}</button> `+(c.bal>0.005?`<button class="b sm" onclick="collectFor('${esc(c.key)}')">${tt('dt.collect')}</button> `:'')}${c.id?`<button class="b s sm" onclick="editCust('${c.id}')">${tt('btn.edit')}</button> <button class="b r sm" onclick="delCust('${c.id}')">${tt('btn.delete')}</button>`:''}</td></tr>`).join('')||`<tr><td colspan="6">${tt('dt.empty')}</td></tr>`}</table></div>
  <div class="card"><h3>${editCu?tt('cu.editing',{n:esc(((FIN.cust.find(x=>x.id===editCu)||{}).name)||'')}):tt('cu.title')}</h3><div class="row">
  <div><label>${tt('cu.name')}</label><input id="cu_n" value="${esc(ec.name||'')}" ${editCu?'disabled':''}></div>
  <div><label>${tt('sup.phone')}</label><input id="cu_p" type="tel" dir="ltr" value="${esc(ec.phone||'')}" ${editCu?'disabled':''}></div>
@@ -2470,36 +2501,45 @@ function debtView(){
  <div><label>${tt('cu.note')}</label><input id="cu_t" value="${esc(ec.note||'')}"></div>
  <div><button class="b g" onclick="saveCust()">${editCu?tt('cu.save'):tt('cu.add')}</button>${editCu?` <button class="b s" onclick="cancelCust()">${tt('btn.cancel')}</button>`:''}</div></div>
  ${editCu?`<p style="font-size:12px;color:var(--mut)">${tt('cu.lockHint')}</p>`:''}</div>
- <div class="card"><h3>${tt('dt.collectTitle')}</h3><div class="row">
- <div><label>${tt('dt.customer')}</label><select id="dc_c"><option value="">—</option>${open.map(c=>`<option value="${esc(c.key)}" ${c.key===dtc?'selected':''}>${esc(c.name)} — ${num(c.bal)}</option>`).join('')}</select></div>
+ <div class="card"><h3>${tt('dt.collectTitle')} (<span dir="ltr">${esc(cur)}</span>)</h3><div class="row">
+ <div><label>${tt('dt.customer')}</label><select id="dc_c"><option value="">—</option>${open.map(c=>`<option value="${esc(c.key)}" ${c.key===dtc?'selected':''}>${esc(c.name)} — ${num(c.bal)} ${esc(cur)}</option>`).join('')}</select></div>
  <div><label>${tt('x.amount')}</label><input id="dc_a" type="number" min="0" step="any" value="${dtc?esc((open.find(c=>c.key===dtc)||{}).bal||''):''}"></div>
  <div><label>${tt('x.date')}</label><input id="dc_d" type="date" value="${todayStr()}"></div>
  <div><label>${tt('pu.method')}</label><select id="dc_m">${['cash','card','transfer'].map(k=>`<option value="${k}">${tt('pay.'+k)}</option>`).join('')}</select></div>
  <div><label>${tt('x.note')}</label><input id="dc_t"></div>
  <div><button class="b g" onclick="addCollect()">${tt('dt.collect')}</button></div></div>
  <table style="margin-top:14px"><tr><th>${tt('x.date')}</th><th>${tt('dt.customer')}</th><th>${tt('x.amount')}</th><th>${tt('pu.method')}</th><th>${tt('x.note')}</th><th></th></tr>
- ${rcs.slice(0,100).map(x=>`<tr><td>${dshort(x.date)}</td><td>${esc(x.customer)}</td><td>${money(x.amount)}</td><td>${esc(payName(x.method))}</td><td>${esc(x.note)}</td><td><button class="b r sm" onclick="delCollect('${x.id}')">${tt('btn.delete')}</button></td></tr>`).join('')||`<tr><td colspan="6">${tt('i.empty')}</td></tr>`}</table></div>
+ ${rcs.slice(0,100).map(x=>`<tr><td>${dshort(x.date)}</td><td>${esc(x.customer)}</td><td>${moneyC(x.amount,symOf(x))}</td><td>${esc(payName(x.method))}</td><td>${esc(x.note)}</td><td><button class="b r sm" onclick="delCollect('${x.id}')">${tt('btn.delete')}</button></td></tr>`).join('')||`<tr><td colspan="6">${tt('i.empty')}</td></tr>`}</table></div>
  `;
 }
 function setRep(k,v){if(k==='from')repFrom=v;else repTo=v;render()}
 /* ---------- كشف حساب زبون ---------- */
 let csKey='',csList=[];
 function custRep(key){
- const F=finCalc(),c=F.recs.find(x=>x.key===key);if(!c)return null;
- const cur=baseCur(),ev=c.ev.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||(b.dr-a.dr));
- let bal=c.opening;const rows=[];
- if(c.opening)rows.push(['',tt('cs.open'),c.opening>0?c.opening:'',c.opening<0?-c.opening:'',bal]);
- ev.forEach(e=>{bal+=e.dr-e.cr;rows.push([dshort(e.date),e.desc,e.dr||'',e.cr||'',Math.round(bal*100)/100])});
- const tdr=ev.reduce((a,e)=>a+e.dr,0)+Math.max(0,c.opening),tcr=ev.reduce((a,e)=>a+e.cr,0)+Math.max(0,-c.opening);
- rows.push([tt('th.total'),'',tdr,tcr,Math.round(bal*100)/100]);
- const info=[[tt('cu.name'),c.name]];
- if(c.phone)info.push([tt('sup.phone'),c.phone]);
- if(c.address)info.push([tt('cu.address'),c.address]);
- const sum=[[tt('cs.invCount'),ev.filter(e=>e.inv).length],[tt('bx.tot'),ev.reduce((a,e)=>a+(e.bx||0),0)],[tt('cs.totBought')+' ('+cur+')',ev.filter(e=>e.inv).reduce((a,e)=>a+e.dr,0)],[tt('cs.totPaid')+' ('+cur+')',tcr],[tt('cs.totBal')+' ('+cur+')',Math.round(bal*100)/100]];
- return {title:tt('cs.title',{n:c.name}),fileName:[c.name,tt('fn.stmt'),dshort(new Date()).replace(/\//g,'-')].join(' - '),sections:[
+ let any=null;const secs=[],sum=[];let invN=0,boxes=0;
+ usedCurs().forEach(cur=>{
+  const F=finCalc(cur),c=F.recs.find(x=>x.key===key);
+  if(!c||!(c.ev.length||Math.abs(c.opening)>0.005))return;
+  any=any||c;
+  const ev=c.ev.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||(b.dr-a.dr));
+  let bal=c.opening;const rows=[];
+  if(c.opening)rows.push(['',tt('cs.open'),c.opening>0?c.opening:'',c.opening<0?-c.opening:'',bal]);
+  ev.forEach(e=>{bal+=e.dr-e.cr;rows.push([dshort(e.date),e.desc,e.dr||'',e.cr||'',Math.round(bal*100)/100])});
+  const tdr=ev.reduce((a,e)=>a+e.dr,0)+Math.max(0,c.opening),tcr=ev.reduce((a,e)=>a+e.cr,0)+Math.max(0,-c.opening);
+  rows.push([tt('th.total'),'',tdr,tcr,Math.round(bal*100)/100]);
+  invN+=ev.filter(e=>e.inv).length;boxes+=ev.reduce((a,e)=>a+(e.bx||0),0);
+  sum.push([tt('cs.totBought')+' ('+cur+')',ev.filter(e=>e.inv).reduce((a,e)=>a+e.dr,0)],[tt('cs.totPaid')+' ('+cur+')',tcr],[tt('cs.totBal')+' ('+cur+')',Math.round(bal*100)/100]);
+  secs.push({name:tt('cs.btn')+' — '+cur,head:[tt('th.date'),tt('th.desc'),tt('cs.debit')+' ('+cur+')',tt('cs.credit')+' ('+cur+')',tt('cs.bal')+' ('+cur+')'],rows,bold:[rows.length-1]});
+ });
+ if(!any){const F=finCalc(baseCur());any=F.recs.find(x=>x.key===key);if(!any)return null}
+ const info=[[tt('cu.name'),any.name]];
+ if(any.phone)info.push([tt('sup.phone'),any.phone]);
+ if(any.address)info.push([tt('cu.address'),any.address]);
+ const summary=[[tt('cs.invCount'),invN],[tt('bx.tot'),boxes],...sum];
+ return {title:tt('cs.title',{n:any.name}),fileName:[any.name,tt('fn.stmt'),dshort(new Date()).replace(/\//g,'-')].join(' - '),sections:[
   {name:tt('cs.info'),head:[tt('th.item'),''],rows:info},
-  {name:tt('cs.sum'),head:[tt('th.item'),''],rows:sum,bold:[sum.length-1]},
-  {name:tt('cs.btn'),head:[tt('th.date'),tt('th.desc'),tt('cs.debit')+' ('+cur+')',tt('cs.credit')+' ('+cur+')',tt('cs.bal')+' ('+cur+')'],rows,bold:[rows.length-1]}]};
+  {name:tt('cs.sum'),head:[tt('th.item'),''],rows:summary,bold:summary.map((r,k)=>k).filter(k=>k>=2&&(k-2)%3===2)},
+  ...secs]};
 }
 function custStmt(i,fmt){
  const c=csList[i];if(!c)return;
@@ -2514,25 +2554,30 @@ function custStmt(i,fmt){
  <div class="act"><button class="b" onclick="printRep()">${tt('rp.print')}</button><button class="b s" onclick="dlXlsx(curRep)">⬇ Excel</button><button class="b s" onclick="closeModal()">${tt('btn.close')}</button></div></div>`;
  m.style.display='block';
 }
-function csCard(F){
- csList=F.recs.filter(c=>String(c.name||'').trim());
+function allCusts(){
+ const m={};
+ usedCurs().forEach(cur=>finCalc(cur).recs.forEach(c=>{const x=m[c.key]=m[c.key]||{key:c.key,name:c.name,phone:c.phone,bals:{}};if(Math.abs(c.bal)>0.005)x.bals[cur]=c.bal}));
+ return Object.values(m).filter(c=>String(c.name||'').trim()).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+}
+function csCard(){
+ csList=allCusts();
  if(!csList.some(c=>c.key===csKey))csKey=csList[0]?csList[0].key:'';
- const idx=csList.findIndex(c=>c.key===csKey);
+ const bl=c=>{const e=Object.entries(c.bals);return e.length?' ('+e.map(([k,v])=>num(v)+' '+k).join(' · ')+')':''};
  return `<div class="card"><h3>📒 ${tt('cs.pick')}</h3>${csList.length?`<div class="row">
- <div><label>${tt('cs.choose')}</label><select onchange="csKey=csList[+this.value].key">${csList.map((c,i)=>`<option value="${i}" ${c.key===csKey?'selected':''}>${esc(c.name)}${c.phone?' — '+esc(c.phone):''} (${num(c.bal)} ${esc(baseCur())})</option>`).join('')}</select></div>
+ <div><label>${tt('cs.choose')}</label><select onchange="csKey=csList[+this.value].key">${csList.map((c,i)=>`<option value="${i}" ${c.key===csKey?'selected':''}>${esc(c.name)}${c.phone?' — '+esc(c.phone):''}${esc(bl(c))}</option>`).join('')}</select></div>
  <div><button class="b" onclick="custStmt(csList.findIndex(c=>c.key===csKey))">${tt('cs.show')}</button> <button class="b s" onclick="custStmt(csList.findIndex(c=>c.key===csKey),'xlsx')">⬇ Excel</button></div></div>`:`<p>${tt('cs.empty')}</p>`}</div>`;
 }
 function repView(){
  if(!FIN.loaded)return finLoading();
  if(!repFrom)repFrom=ymOf(new Date())+'-01';if(!repTo)repTo=todayStr();
  const bal=makeRep('bal'),cash=makeRep('cash');
- return `<div class="card"><h3>${tt('rp.title')}</h3><div class="row">
+ return curTabs()+`<div class="card"><h3>${tt('rp.title')} — ${esc(tt('vc.of',{c:viewCur()}))}</h3><div class="row">
  <div><label>${tt('rp.from')}</label><input type="date" value="${repFrom}" onchange="setRep('from',this.value)"></div>
  <div><label>${tt('rp.to')}</label><input type="date" value="${repTo}" onchange="setRep('to',this.value)"></div>
  <div><button class="b s" onclick="loadFin()">${tt('f.refresh')}</button></div></div>
  <div class="act"><button class="b" onclick="expRep('all','xlsx')">⬇ ${tt('rp.all')} — Excel</button><button class="b s" onclick="expRep('all','pdf')">🖨 ${tt('rp.all')} — PDF</button></div>
  <p style="font-size:12px;color:var(--mut)">${tt('rp.note')}</p></div>
- ${csCard(finCalc())}
+ ${csCard()}
  <div class="card"><h3>${tt('rp.bal')} ${exBtns('bal')}</h3>${repHTML(bal)}</div>
  <div class="card"><h3>${tt('rp.cash')} — ${repRange()} ${exBtns('cash')}</h3>${repHTML(cash)}</div>`;
 }
