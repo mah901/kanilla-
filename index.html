@@ -391,7 +391,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='3.8';
+const APP_VER='3.9';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -443,7 +443,7 @@ const wrapDb=raw=>({doc:p=>raw.doc(DATA_ROOT+p),collection:p=>raw.collection(DAT
 /* =====================  الترجمة / Çeviri / Translations  ===================== */
 const L={
 ar:{
-"vc.hint":"كل عملة إلها حساباتها لحالها، بدون أي تحويل بين العملات","vc.usd":"دولار","vc.try":"ليرة تركية","vc.eur":"يورو","vc.stockBase":"قيمة المخزون (بسعر التكلفة)","vc.salBase":"الرواتب محسوبة بالعملة الأساسية","x.cur":"العملة","vc.of":"حسابات {c}",
+"vc.hint":"كل عملة إلها حساباتها لحالها، بدون أي تحويل بين العملات","vc.usd":"دولار","vc.try":"ليرة تركية","vc.eur":"يورو","vc.stockBase":"قيمة المخزون (بسعر التكلفة)","x.cur":"العملة","vc.of":"حسابات {c}",
 "lo.refresh":"Firebase رفض تجديد الدخول","lo.store":"الموبايل مسح بيانات تسجيل الدخول","lo.noacc":"الحساب مش موجود أو ما إله صلاحية","lo.err":"تفاصيل",
 "dt.label":"📅 تاريخ الفاتورة","dt.done":"تغيّر تاريخ الفاتورة {n}","dt.bad":"التاريخ غير صحيح","dt.hist":"تغيير التاريخ","dt.future":"التاريخ بالمستقبل، متأكد؟",
 "lo.confirm":"أكيد بدك تطلع من الحساب؟","lo.why":"سبب آخر خروج","lo.btn":"ضغطت زر الخروج","lo.sess":"الجلسة انتهت من Firebase (مو من الجهاز)","lo.at":"{d}",
@@ -498,7 +498,7 @@ ar:{
 "rt.btn":"مرتجع / استبدال","rt.title":"مرتجع / استبدال — فاتورة {n}","rt.sold":"المباع","rt.prev":"أُرجع سابقاً","rt.qty":"كمية الإرجاع","rt.type":"النوع","rt.return":"مرتجع (استرداد المبلغ)","rt.exchange":"استبدال بأصناف أخرى","rt.restock":"إعادة الأصناف للمخزون (ألغِ التحديد إن كانت تالفة)","rt.method":"طريقة رد المبلغ","rt.account":"خصم من رصيد الزبون (ذمة)","rt.reason":"السبب","rt.refund":"قيمة المرتجع: {a}","rt.none":"حدد كمية للإرجاع","rt.confirm":"تأكيد المرتجع","rt.next":"متابعة: اختيار الأصناف الجديدة","rt.saved":"تم تسجيل المرتجع","rt.list":"المرتجعات والاستبدال","rt.empty":"لا توجد مرتجعات","rt.t.return":"مرتجع","rt.t.exchange":"استبدال","rt.banner":"استبدال للفاتورة {n} — رصيد الاستبدال: {a}","rt.bannerHint":"أضف الأصناف الجديدة ثم احفظ. الفرق يُدفع أو يُرد تلقائياً.","rt.cancelEx":"إلغاء الاستبدال","rt.needItems":"أضف الأصناف الجديدة للاستبدال (أو اختر «مرتجع» بدل «استبدال»)","rt.wrongBranch":"أكمل الاستبدال من نفس الفرع الذي بدأته منه","inv.exchCredit":"رصيد الاستبدال","inv.payable":"المطلوب دفعه","inv.exchOf":"استبدال عن الفاتورة {n}","i.hasReturns":"لا يمكن إلغاء فاتورة عليها مرتجعات","i.exchBlock":"لا يمكن إلغاء فاتورة استبدال","pay.refund":"مرتجعات","k.refund":"مرتجعات مدفوعة","mv.return":"مرتجع","bk.title":"النسخ الاحتياطي التلقائي (على السحابة)","bk.hint":"يُنفَّذ تلقائياً مرة كل يوم عند أول فتح لتطبيق الإدارة، ويحتفظ بآخر 14 يوماً. إذا لم تفتح التطبيق يوماً فلن تُؤخذ نسخة ذلك اليوم.","bk.now":"نسخ الآن","bk.dl":"تنزيل","bk.ok":"تم النسخ الاحتياطي","bk.fail":"فشل النسخ:","bk.last":"آخر نسخة","bk.none":"لا توجد نسخ بعد","bk.busy":"جارٍ النسخ..."
 },
 tr:{
-"vc.hint":"Her para biriminin hesabı ayrı tutulur, birimler arasında çevirme yapılmaz","vc.usd":"Dolar","vc.try":"Türk lirası","vc.eur":"Euro","vc.stockBase":"Stok değeri (maliyetle)","vc.salBase":"Maaşlar ana para biriminde","x.cur":"Para birimi","vc.of":"{c} hesapları",
+"vc.hint":"Her para biriminin hesabı ayrı tutulur, birimler arasında çevirme yapılmaz","vc.usd":"Dolar","vc.try":"Türk lirası","vc.eur":"Euro","vc.stockBase":"Stok değeri (maliyetle)","x.cur":"Para birimi","vc.of":"{c} hesapları",
 "lo.refresh":"Firebase oturum yenilemeyi reddetti","lo.store":"Telefon giriş verilerini sildi","lo.noacc":"Hesap yok veya yetkisi yok","lo.err":"Ayrıntı",
 "dt.label":"📅 Fatura tarihi","dt.done":"{n} faturasının tarihi değişti","dt.bad":"Geçersiz tarih","dt.hist":"Tarih değişikliği","dt.future":"Tarih gelecekte, emin misiniz?",
 "lo.confirm":"Çıkış yapmak istediğinize emin misiniz?","lo.why":"Son çıkış nedeni","lo.btn":"Çıkış düğmesine basıldı","lo.sess":"Oturum Firebase tarafından sonlandırıldı","lo.at":"{d}",
@@ -553,7 +553,7 @@ tr:{
 "rt.btn":"İade / Değişim","rt.title":"İade / Değişim — Fatura {n}","rt.sold":"Satılan","rt.prev":"Önce iade","rt.qty":"İade adedi","rt.type":"Tür","rt.return":"İade (para iadesi)","rt.exchange":"Başka ürünle değişim","rt.restock":"Ürünleri stoğa geri ekle (hasarlıysa işareti kaldırın)","rt.method":"Para iadesi yöntemi","rt.account":"Müşteri bakiyesinden düş (veresiye)","rt.reason":"Neden","rt.refund":"İade tutarı: {a}","rt.none":"İade adedi girin","rt.confirm":"İadeyi onayla","rt.next":"Devam: yeni ürünleri seç","rt.saved":"İade kaydedildi","rt.list":"İadeler ve Değişimler","rt.empty":"İade yok","rt.t.return":"İade","rt.t.exchange":"Değişim","rt.banner":"{n} nolu fatura için değişim — değişim kredisi: {a}","rt.bannerHint":"Yeni ürünleri ekleyip kaydedin. Fark otomatik tahsil edilir veya iade edilir.","rt.cancelEx":"Değişimi iptal et","rt.needItems":"Değişim için yeni ürün ekleyin (veya «Değişim» yerine «İade» seçin)","rt.wrongBranch":"Değişimi başladığınız şubeden tamamlayın","inv.exchCredit":"Değişim kredisi","inv.payable":"Ödenecek tutar","inv.exchOf":"{n} nolu faturanın değişimi","i.hasReturns":"İadesi olan fatura iptal edilemez","i.exchBlock":"Değişim faturası iptal edilemez","pay.refund":"İadeler","k.refund":"Ödenen iadeler","mv.return":"İade","bk.title":"Otomatik yedekleme (bulut)","bk.hint":"Yönetim uygulaması günün ilk açılışında otomatik çalışır, son 14 günü saklar. Bir gün uygulamayı açmazsanız o gün yedek alınmaz.","bk.now":"Şimdi yedekle","bk.dl":"İndir","bk.ok":"Yedekleme tamamlandı","bk.fail":"Yedekleme başarısız:","bk.last":"Son yedek","bk.none":"Henüz yedek yok","bk.busy":"Yedekleniyor..."
 },
 en:{
-"vc.hint":"Each currency keeps its own accounts, with no conversion between currencies","vc.usd":"Dollar","vc.try":"Turkish lira","vc.eur":"Euro","vc.stockBase":"Stock value (at cost)","vc.salBase":"Salaries are in the base currency","x.cur":"Currency","vc.of":"{c} accounts",
+"vc.hint":"Each currency keeps its own accounts, with no conversion between currencies","vc.usd":"Dollar","vc.try":"Turkish lira","vc.eur":"Euro","vc.stockBase":"Stock value (at cost)","x.cur":"Currency","vc.of":"{c} accounts",
 "lo.refresh":"Firebase refused to renew the login","lo.store":"The phone deleted the login data","lo.noacc":"Account missing or not authorized","lo.err":"Details",
 "dt.label":"📅 Invoice date","dt.done":"Date of invoice {n} changed","dt.bad":"Invalid date","dt.hist":"Date change","dt.future":"The date is in the future, are you sure?",
 "lo.confirm":"Are you sure you want to log out?","lo.why":"Last logout reason","lo.btn":"Logout button pressed","lo.sess":"Session ended by Firebase (not the device)","lo.at":"{d}",
@@ -1064,7 +1064,7 @@ function stats(bid,cur){
  const val=P(bid).reduce((a,p)=>a+p.qty*p.cost,0);
  const low=P(bid).filter(p=>p.qty<=p.min);
  const exp=E(bid).filter(x=>isCur(x,cur)).reduce((a,x)=>a+(+x.amount||0),0);
- const sal=isAdmin()&&base?PR(bid).reduce((a,x)=>a+(+x.net||0),0):0;
+ const sal=isAdmin()?PR(bid).filter(x=>isCur(x,cur)).reduce((a,x)=>a+(+x.net||0),0):0;
  const byPay={};inv.forEach(i=>{const k=i.pay||'none';byPay[k]=(byPay[k]||0)+(+i.total||0)});if(rf)byPay.refund=-rf;
  const byCur={};I(bid).filter(i=>!i.cancelled).forEach(i=>{const k=symOf(i);byCur[k]=(byCur[k]||0)+(+i.total||0)});RT(bid).forEach(r=>{const k=symOf(r);byCur[k]=(byCur[k]||0)-(+r.refund||0)});
  return {inv,total,profit,val,low,count:inv.length,exp,sal,net:profit-exp-sal,byPay,byCur,cur};
@@ -1963,7 +1963,7 @@ function expView(){
   <div><label>${tt('x.date')}</label><input id="xd" type="date" value="${todayStr()}"></div>
   <div><label>${tt('x.cat')}</label><select id="xc">${CATS.map(c=>`<option value="${c}">${tt('cat.'+c)}</option>`).join('')}</select></div>
   <div><label>${tt('x.amount')}</label><input id="xa" type="number" min="0" step="any"></div>
-  <div><label>${tt('x.cur')}</label><select id="xcu">${curList().map(c=>`<option value="${esc(c)}" ${c===viewCur()?'selected':''}>${esc(c)} ${esc(curName(c))}</option>`).join('')}</select></div>
+  <div><label>${tt('x.cur')}</label><select id="xcu">${curList().map(c=>`<option value="${esc(c)}" ${c==='₺'?'selected':''}>${esc(c)} ${esc(curName(c))}</option>`).join('')}</select></div>
   <div><label>${tt('x.note')}</label><input id="xn"></div>
   <div><button class="b g" onclick="addExp()">${tt('btn.add')}</button></div></div></div>
  <div class="card"><h3>${tt('x.list',{p:periodLabel(),t:totTxt})} ${exBtns('exp')}</h3>
@@ -1992,18 +1992,22 @@ function empView(){
  const bid=S.cur,list=EM(bid).slice().sort(byName),act=list.filter(e=>e.active!==false);
  const e=list.find(x=>x.id==editEmp)||{};
  const n=new Date(),mk=period==='prev'?ymOf(new Date(n.getFullYear(),n.getMonth()-1,1)):ymOf(n);
- const paid=id=>PR(bid).filter(p=>p.empId===id&&p.month===mk).reduce((a,p)=>a+(+p.net||0),0);
+ const ecur=x=>symOf(x);
+ const paid=(id,c)=>PR(bid).filter(p=>p.empId===id&&p.month===mk&&(!c||symOf(p)===c)).reduce((a,p)=>a+(+p.net||0),0);
+ const paidTxt=id=>{const m={};PR(bid).filter(p=>p.empId===id&&p.month===mk).forEach(p=>{const c=symOf(p);m[c]=(m[c]||0)+(+p.net||0)});const e=Object.entries(m);return e.length?e.map(([c,v])=>moneyC(v,c)).join(' · '):moneyC(0,baseCur())};
+ const curSel=(id,sel)=>`<select id="${id}">${curList().map(c=>`<option value="${esc(c)}" ${c===sel?'selected':''}>${esc(c)} ${esc(curName(c))}</option>`).join('')}</select>`;
  const pay=payFor&&act.find(x=>x.id==payFor)||act[0]||{};
  const hist=PR(bid).slice().sort((a,b)=>b.month.localeCompare(a.month)||b.date.localeCompare(a.date));
- const ht=hist.reduce((a,p)=>a+(+p.net||0),0);
+ const htm={};hist.forEach(p=>{const c=symOf(p);htm[c]=(htm[c]||0)+(+p.net||0)});const ht=Object.entries(htm).map(([c,v])=>moneyC(v,c)).join(' · ')||moneyC(0,baseCur());
  return `<div class="card"><h3>${editEmp?tt('e.edit'):tt('e.add')} — ${esc(bname(bid))}</h3><div class="row">
   <div><label>${tt('e.name')}</label><input id="en" value="${esc(e.name)}"></div>
   <div><label>${tt('e.pos')}</label><input id="ep" value="${esc(e.position)}"></div>
   <div><label>${tt('e.phone')}</label><input id="eph" value="${esc(e.phone)}"></div>
   <div><label>${tt('e.salary')}</label><input id="es" type="number" min="0" step="any" value="${e.salary??''}"></div>
+  <div><label>${tt('x.cur')}</label>${curSel('escu',e.id?ecur(e):'₺')}</div>
   <div><button class="b g" onclick="saveEmp()">${editEmp?tt('btn.saveEdit'):tt('btn.add')}</button>${editEmp?` <button class="b s" onclick="editEmp=null;render()">${tt('btn.cancel')}</button>`:''}</div></div></div>
  <div class="card"><h3>${tt('e.list',{b:esc(bname(bid))})}</h3><table><tr><th>${tt('e.name')}</th><th>${tt('e.pos')}</th><th>${tt('e.salary')}</th><th>${tt('th.paidFor',{m:mk})}</th><th>${tt('th.remain')}</th><th>${tt('th.status')}</th><th></th></tr>
- ${list.map(x=>{const p=paid(x.id),on=x.active!==false;return `<tr style="${on?'':'opacity:.55'}"><td>${esc(x.name)}</td><td>${esc(x.position)}</td><td>${money(x.salary)}</td><td>${money(p)}</td><td class="${on&&p<x.salary?'low':''}">${money(Math.max(0,(+x.salary||0)-p))}</td><td>${on?tt('e.on'):tt('e.off')}</td>
+ ${list.map(x=>{const p=paid(x.id,ecur(x)),on=x.active!==false;return `<tr style="${on?'':'opacity:.55'}"><td>${esc(x.name)}</td><td>${esc(x.position)}</td><td>${moneyC(x.salary,ecur(x))}</td><td>${paidTxt(x.id)}</td><td class="${on&&p<x.salary?'low':''}">${moneyC(Math.max(0,(+x.salary||0)-p),ecur(x))}</td><td>${on?tt('e.on'):tt('e.off')}</td>
  <td>${on?`<button class="b sm" onclick="payFor='${x.id}';render()">${tt('e.pay')}</button> `:''}<button class="b s sm" onclick="editEmp='${x.id}';render()">${tt('btn.edit')}</button>
  <button class="b s sm" onclick="toggleEmp('${x.id}')">${on?tt('e.stop'):tt('e.start')}</button> <button class="b r sm" onclick="delEmp('${x.id}')">${tt('btn.delete')}</button></td></tr>`}).join('')||`<tr><td colspan="7">${tt('e.empty')}</td></tr>`}</table>
  <p style="font-size:12px;color:var(--mut)">${tt('e.hint')}</p></div>
@@ -2011,21 +2015,23 @@ function empView(){
   <div><label>${tt('p.emp')}</label><select id="pe" onchange="fillBase()">${act.map(x=>`<option value="${x.id}" ${x.id==pay.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div><label>${tt('p.month')}</label><input id="pmn" type="month" value="${mk}"></div>
   <div><label>${tt('p.base')}</label><input id="pb" type="number" step="any" value="${pay.salary??''}"></div>
+  <div><label>${tt('x.cur')}</label>${curSel('pcu',pay.id?ecur(pay):baseCur())}</div>
   <div><label>${tt('p.bonus')}</label><input id="pbo" type="number" step="any" value="0"></div>
   <div><label>${tt('p.ded')}</label><input id="pd" type="number" step="any" value="0"></div>
   <div><label>${tt('p.note')}</label><input id="pno"></div>
   <div><button class="b g" onclick="payEmp()">${tt('p.btn')}</button></div></div></div>`:''}
- <div class="card"><h3>${tt('p.hist',{p:periodLabel(),t:money(ht)})}</h3><table><tr><th>${tt('th.month')}</th><th>${tt('th.employee')}</th><th>${tt('th.base')}</th><th>${tt('th.bonus')}</th><th>${tt('th.ded')}</th><th>${tt('th.net')}</th><th>${tt('th.paidOn')}</th><th>${tt('p.note')}</th><th></th></tr>
- ${hist.map(p=>`<tr><td>${esc(p.month)}</td><td>${esc(p.name)}</td><td>${num(p.base)}</td><td>${num(p.bonus)}</td><td>${num(p.deduction)}</td><td><b>${money(p.net)}</b></td><td>${dshort(p.date)}</td><td>${esc(p.note)}</td><td><button class="b r sm" onclick="delPay('${p.id}')">${tt('btn.delete')}</button></td></tr>`).join('')||`<tr><td colspan="9">${tt('p.empty')}</td></tr>`}</table></div>`;
+ <div class="card"><h3>${tt('p.hist',{p:periodLabel(),t:ht})}</h3><table><tr><th>${tt('th.month')}</th><th>${tt('th.employee')}</th><th>${tt('th.base')}</th><th>${tt('th.bonus')}</th><th>${tt('th.ded')}</th><th>${tt('th.net')}</th><th>${tt('th.paidOn')}</th><th>${tt('p.note')}</th><th></th></tr>
+ ${hist.map(p=>`<tr><td>${esc(p.month)}</td><td>${esc(p.name)}</td><td>${num(p.base)}</td><td>${num(p.bonus)}</td><td>${num(p.deduction)}</td><td><b>${moneyC(p.net,symOf(p))}</b></td><td>${dshort(p.date)}</td><td>${esc(p.note)}</td><td><button class="b r sm" onclick="delPay('${p.id}')">${tt('btn.delete')}</button></td></tr>`).join('')||`<tr><td colspan="9">${tt('p.empty')}</td></tr>`}</table></div>`;
 }
 function fillBase(){
  const e=EM(S.cur).find(x=>x.id==document.getElementById('pe').value);
  document.getElementById('pb').value=e&&e.salary!=null?e.salary:'';
+ const pc=document.getElementById('pcu');if(pc&&e)pc.value=symOf(e);
 }
 function saveEmp(){
  const g=id=>document.getElementById(id).value;
  const name=g('en').trim();if(!name)return alert(tt('e.needName'));
- const d={name,position:g('ep').trim(),phone:g('eph').trim(),salary:+g('es')||0};
+ const d={name,position:g('ep').trim(),phone:g('eph').trim(),salary:+g('es')||0,currency:g('escu')||baseCur()};
  const col=db.collection(`branches/${S.cur}/employees`);
  fire(editEmp?col.doc(editEmp).update(d):col.add({...d,active:true}));
  editEmp=null;render();
@@ -2045,16 +2051,17 @@ function payEmp(){
  const month=g('pmn');if(!month)return alert(tt('p.pickMonth'));
  const base=+g('pb')||0,bonus=+g('pbo')||0,ded=+g('pd')||0,net=base+bonus-ded;
  if(!(net>0))return alert(tt('p.badNet'));
- const prev=PR(bid).filter(p=>p.empId===e.id&&p.month===month).reduce((a,p)=>a+(+p.net||0),0);
- if(!confirm(tt('p.confirm',{a:num(net),c:S.settings.currency,n:e.name,m:month})+(prev?'\n'+tt('p.dup',{a:num(prev)}):'')))return;
+ const pcur=g('pcu')||symOf(e);
+ const prev=PR(bid).filter(p=>p.empId===e.id&&p.month===month&&symOf(p)===pcur).reduce((a,p)=>a+(+p.net||0),0);
+ if(!confirm(tt('p.confirm',{a:num(net),c:pcur,n:e.name,m:month})+(prev?'\n'+tt('p.dup',{a:num(prev)+' '+pcur}):'')))return;
  const [fm,tm]=mrange();
- fire(db.collection(`branches/${bid}/payroll`).add({date:new Date().toISOString(),month,empId:e.id,name:e.name,base,bonus,deduction:ded,net,note:g('pno').trim(),by:me.email,branch:bid}));
+ fire(db.collection(`branches/${bid}/payroll`).add({date:new Date().toISOString(),month,empId:e.id,name:e.name,base,bonus,deduction:ded,net,currency:pcur,note:g('pno').trim(),by:me.email,branch:bid}));
  payFor=null;
  if(fm&&(month<fm||month>=tm))alert(tt('p.outPeriod'));
 }
 function delPay(id){
  const p=PR(S.cur).find(x=>x.id==id);if(!p)return;
- if(confirm(tt('p.delConfirm',{n:p.name,m:p.month,a:num(p.net)})))fire(db.doc(`branches/${S.cur}/payroll/${id}`).delete());
+ if(confirm(tt('p.delConfirm',{n:p.name,m:p.month,a:num(p.net)+' '+symOf(p)})))fire(db.doc(`branches/${S.cur}/payroll/${id}`).delete());
 }
 
 /* =====================  كل الفروع  ===================== */
@@ -2121,7 +2128,7 @@ function finCalc(cur){
   Object.keys(days).forEach(k=>ev.push({date:noon(k),branch:id,kind:'sales',amt:days[k].t,desc:tt('rp.salesDay',{n:days[k].n})}));
   B.ret.filter(r=>(+r.cashOut||0)>0&&isCur(r,cur)).forEach(r=>ev.push({date:r.date,branch:id,kind:'refund',amt:-(+r.cashOut||0),desc:(r.invoiceNo||'')+(r.customer?' · '+r.customer:'')}));
   B.exp.filter(x=>isCur(x,cur)).forEach(x=>ev.push({date:x.date,branch:id,kind:'exp',amt:-(+x.amount||0),desc:catName(x.category)+(x.note?' — '+x.note:'')}));
-  if(base)B.pr.forEach(x=>ev.push({date:x.date,branch:id,kind:'sal',amt:-(+x.net||0),desc:(x.name||'')+' · '+(x.month||'')}));
+  B.pr.filter(x=>isCur(x,cur)).forEach(x=>ev.push({date:x.date,branch:id,kind:'sal',amt:-(+x.net||0),desc:(x.name||'')+' · '+(x.month||'')}));
   if(base)B.pur.filter(p=>!p.cancelled&&(+p.paid||0)>0).forEach(p=>ev.push({date:p.date,branch:id,kind:'purchase',amt:-(+p.paid||0),desc:'P'+p.no+' · '+(p.supplierName||'')}));
  });
  if(base)FIN.pay.forEach(x=>ev.push({date:x.date,branch:'',kind:'suppay',amt:-(+x.amount||0),desc:(x.supplierName||'')+(x.note?' — '+x.note:'')}));
