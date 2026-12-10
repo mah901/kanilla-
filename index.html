@@ -398,7 +398,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='4.0';
+const APP_VER='4.1';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -450,6 +450,7 @@ const wrapDb=raw=>({doc:p=>raw.doc(DATA_ROOT+p),collection:p=>raw.collection(DAT
 /* =====================  الترجمة / Çeviri / Translations  ===================== */
 const L={
 ar:{
+"imp.btn":"استيراد فواتير قديمة","imp.title":"استيراد فواتير يدوية قديمة (SİPARİŞ FÖYÜ)","imp.hint":"كل ملف إكسل = فاتورة. يُدخل التطبيق بضاعة الفاتورة إلى المخزون ثم يُخرجها فوراً على نفس الفاتورة، فيبقى المخزون الحالي كما هو. راجع البيانات قبل الاستيراد.","imp.pick":"ملفات الإكسل (يمكنك اختيار أكثر من ملف)","imp.cur":"عملة الفواتير","imp.rate":"سعر الصرف: 1 {a} = ؟ {b}","imp.pay":"حالة الدفع","imp.paid":"مدفوعة نقداً","imp.reading":"جارٍ قراءة الملفات…","imp.bad":"تعذّرت قراءة الملف (يجب أن يكون بصيغة xlsx)","imp.noLines":"لم أجد أصنافاً في الفاتورة","imp.dup":"مستوردة سابقاً","imp.cust":"الزبون","imp.date":"التاريخ","imp.country":"البلد / المدينة","imp.ship":"معلومات الشحن","imp.code":"الكود","imp.color":"اللون","imp.size":"المقاس","imp.qty":"العدد (قطعة)","imp.price":"السعر","imp.cost":"التكلفة ({c} للقطعة)","imp.pickSize":"اختر المقاس","imp.have":"موجود","imp.new":"صنف جديد","imp.total":"المجموع","imp.sum":"{n} فاتورة · {q} قطعة · {t}","imp.go":"استيراد الفواتير المحددة","imp.none":"لم تحدد أي فاتورة","imp.off":"الاستيراد يحتاج اتصالاً بالإنترنت","imp.badRate":"أدخل سعر صرف صحيح","imp.needDate":"حدد تاريخ الفاتورة: {f}","imp.needSize":"اختر المقاس لكل الأصناف: {f}","imp.needCust":"الفاتورة الآجلة تحتاج اسم زبون: {f}","imp.confirm":"سيتم استيراد {n} فاتورة وتسجيلها كمبيعات. متابعة؟","imp.busy":"جارٍ الاستيراد {a} من {b}…","imp.done":"تم استيراد {n} فاتورة.","imp.fail":"فشل {n}:","imp.mv":"استيراد فاتورة قديمة",
 "vc.hint":"كل عملة إلها حساباتها لحالها، بدون أي تحويل بين العملات","vc.usd":"دولار","vc.try":"ليرة تركية","vc.eur":"يورو","vc.stockBase":"قيمة المخزون (بسعر التكلفة)","x.cur":"العملة","vc.of":"حسابات {c}",
 "lo.refresh":"Firebase رفض تجديد الدخول","lo.store":"الموبايل مسح بيانات تسجيل الدخول","lo.noacc":"الحساب مش موجود أو ما إله صلاحية","lo.err":"تفاصيل",
 "dt.label":"📅 تاريخ الفاتورة","dt.done":"تغيّر تاريخ الفاتورة {n}","dt.bad":"التاريخ غير صحيح","dt.hist":"تغيير التاريخ","dt.future":"التاريخ بالمستقبل، متأكد؟",
@@ -505,6 +506,7 @@ ar:{
 "rt.btn":"مرتجع / استبدال","rt.title":"مرتجع / استبدال — فاتورة {n}","rt.sold":"المباع","rt.prev":"أُرجع سابقاً","rt.qty":"كمية الإرجاع","rt.type":"النوع","rt.return":"مرتجع (استرداد المبلغ)","rt.exchange":"استبدال بأصناف أخرى","rt.restock":"إعادة الأصناف للمخزون (ألغِ التحديد إن كانت تالفة)","rt.method":"طريقة رد المبلغ","rt.account":"خصم من رصيد الزبون (ذمة)","rt.reason":"السبب","rt.refund":"قيمة المرتجع: {a}","rt.none":"حدد كمية للإرجاع","rt.confirm":"تأكيد المرتجع","rt.next":"متابعة: اختيار الأصناف الجديدة","rt.saved":"تم تسجيل المرتجع","rt.list":"المرتجعات والاستبدال","rt.empty":"لا توجد مرتجعات","rt.t.return":"مرتجع","rt.t.exchange":"استبدال","rt.banner":"استبدال للفاتورة {n} — رصيد الاستبدال: {a}","rt.bannerHint":"أضف الأصناف الجديدة ثم احفظ. الفرق يُدفع أو يُرد تلقائياً.","rt.cancelEx":"إلغاء الاستبدال","rt.needItems":"أضف الأصناف الجديدة للاستبدال (أو اختر «مرتجع» بدل «استبدال»)","rt.wrongBranch":"أكمل الاستبدال من نفس الفرع الذي بدأته منه","inv.exchCredit":"رصيد الاستبدال","inv.payable":"المطلوب دفعه","inv.exchOf":"استبدال عن الفاتورة {n}","i.hasReturns":"لا يمكن إلغاء فاتورة عليها مرتجعات","i.exchBlock":"لا يمكن إلغاء فاتورة استبدال","pay.refund":"مرتجعات","k.refund":"مرتجعات مدفوعة","mv.return":"مرتجع","bk.title":"النسخ الاحتياطي التلقائي (على السحابة)","bk.hint":"يُنفَّذ تلقائياً مرة كل يوم عند أول فتح لتطبيق الإدارة، ويحتفظ بآخر 14 يوماً. إذا لم تفتح التطبيق يوماً فلن تُؤخذ نسخة ذلك اليوم.","bk.now":"نسخ الآن","bk.dl":"تنزيل","bk.ok":"تم النسخ الاحتياطي","bk.fail":"فشل النسخ:","bk.last":"آخر نسخة","bk.none":"لا توجد نسخ بعد","bk.busy":"جارٍ النسخ..."
 },
 tr:{
+"imp.btn":"Eski faturaları içe aktar","imp.title":"Eski el yazısı faturaları içe aktar (SİPARİŞ FÖYÜ)","imp.hint":"Her Excel dosyası bir faturadır. Uygulama faturadaki malı stoğa ekler ve aynı faturayla hemen çıkışını yapar; mevcut stok değişmez. İçe aktarmadan önce bilgileri kontrol edin.","imp.pick":"Excel dosyaları (birden fazla seçebilirsiniz)","imp.cur":"Fatura para birimi","imp.rate":"Kur: 1 {a} = ? {b}","imp.pay":"Ödeme durumu","imp.paid":"Nakit ödendi","imp.reading":"Dosyalar okunuyor…","imp.bad":"Dosya okunamadı (xlsx olmalı)","imp.noLines":"Faturada ürün bulunamadı","imp.dup":"Daha önce aktarıldı","imp.cust":"Müşteri","imp.date":"Tarih","imp.country":"Ülke / Şehir","imp.ship":"Kargo bilgileri","imp.code":"Kod","imp.color":"Renk","imp.size":"Boy","imp.qty":"Adet","imp.price":"Fiyat","imp.cost":"Maliyet ({c} / adet)","imp.pickSize":"Boy seçin","imp.have":"Mevcut","imp.new":"Yeni ürün","imp.total":"Toplam","imp.sum":"{n} fatura · {q} adet · {t}","imp.go":"Seçili faturaları aktar","imp.none":"Hiç fatura seçilmedi","imp.off":"İçe aktarma için internet gerekli","imp.badRate":"Geçerli bir kur girin","imp.needDate":"Fatura tarihini girin: {f}","imp.needSize":"Tüm ürünler için boy seçin: {f}","imp.needCust":"Veresiye faturada müşteri adı gerekli: {f}","imp.confirm":"{n} fatura içe aktarılıp satış olarak kaydedilecek. Devam edilsin mi?","imp.busy":"Aktarılıyor {a} / {b}…","imp.done":"{n} fatura aktarıldı.","imp.fail":"{n} başarısız:","imp.mv":"Eski fatura aktarımı",
 "vc.hint":"Her para biriminin hesabı ayrı tutulur, birimler arasında çevirme yapılmaz","vc.usd":"Dolar","vc.try":"Türk lirası","vc.eur":"Euro","vc.stockBase":"Stok değeri (maliyetle)","x.cur":"Para birimi","vc.of":"{c} hesapları",
 "lo.refresh":"Firebase oturum yenilemeyi reddetti","lo.store":"Telefon giriş verilerini sildi","lo.noacc":"Hesap yok veya yetkisi yok","lo.err":"Ayrıntı",
 "dt.label":"📅 Fatura tarihi","dt.done":"{n} faturasının tarihi değişti","dt.bad":"Geçersiz tarih","dt.hist":"Tarih değişikliği","dt.future":"Tarih gelecekte, emin misiniz?",
@@ -560,6 +562,7 @@ tr:{
 "rt.btn":"İade / Değişim","rt.title":"İade / Değişim — Fatura {n}","rt.sold":"Satılan","rt.prev":"Önce iade","rt.qty":"İade adedi","rt.type":"Tür","rt.return":"İade (para iadesi)","rt.exchange":"Başka ürünle değişim","rt.restock":"Ürünleri stoğa geri ekle (hasarlıysa işareti kaldırın)","rt.method":"Para iadesi yöntemi","rt.account":"Müşteri bakiyesinden düş (veresiye)","rt.reason":"Neden","rt.refund":"İade tutarı: {a}","rt.none":"İade adedi girin","rt.confirm":"İadeyi onayla","rt.next":"Devam: yeni ürünleri seç","rt.saved":"İade kaydedildi","rt.list":"İadeler ve Değişimler","rt.empty":"İade yok","rt.t.return":"İade","rt.t.exchange":"Değişim","rt.banner":"{n} nolu fatura için değişim — değişim kredisi: {a}","rt.bannerHint":"Yeni ürünleri ekleyip kaydedin. Fark otomatik tahsil edilir veya iade edilir.","rt.cancelEx":"Değişimi iptal et","rt.needItems":"Değişim için yeni ürün ekleyin (veya «Değişim» yerine «İade» seçin)","rt.wrongBranch":"Değişimi başladığınız şubeden tamamlayın","inv.exchCredit":"Değişim kredisi","inv.payable":"Ödenecek tutar","inv.exchOf":"{n} nolu faturanın değişimi","i.hasReturns":"İadesi olan fatura iptal edilemez","i.exchBlock":"Değişim faturası iptal edilemez","pay.refund":"İadeler","k.refund":"Ödenen iadeler","mv.return":"İade","bk.title":"Otomatik yedekleme (bulut)","bk.hint":"Yönetim uygulaması günün ilk açılışında otomatik çalışır, son 14 günü saklar. Bir gün uygulamayı açmazsanız o gün yedek alınmaz.","bk.now":"Şimdi yedekle","bk.dl":"İndir","bk.ok":"Yedekleme tamamlandı","bk.fail":"Yedekleme başarısız:","bk.last":"Son yedek","bk.none":"Henüz yedek yok","bk.busy":"Yedekleniyor..."
 },
 en:{
+"imp.btn":"Import old invoices","imp.title":"Import old handwritten invoices (SİPARİŞ FÖYÜ)","imp.hint":"Each Excel file is one invoice. The app adds the invoice's goods to stock and immediately sells them on the same invoice, so current stock stays the same. Check the data before importing.","imp.pick":"Excel files (you can pick several)","imp.cur":"Invoice currency","imp.rate":"Rate: 1 {a} = ? {b}","imp.pay":"Payment status","imp.paid":"Paid in cash","imp.reading":"Reading files…","imp.bad":"Could not read the file (must be .xlsx)","imp.noLines":"No items found in the invoice","imp.dup":"Already imported","imp.cust":"Customer","imp.date":"Date","imp.country":"Country / City","imp.ship":"Shipping info","imp.code":"Code","imp.color":"Color","imp.size":"Size","imp.qty":"Qty (pcs)","imp.price":"Price","imp.cost":"Cost ({c} / pc)","imp.pickSize":"Pick size","imp.have":"Exists","imp.new":"New item","imp.total":"Total","imp.sum":"{n} invoices · {q} pcs · {t}","imp.go":"Import selected invoices","imp.none":"No invoice selected","imp.off":"Importing needs an internet connection","imp.badRate":"Enter a valid rate","imp.needDate":"Set the invoice date: {f}","imp.needSize":"Pick a size for every item: {f}","imp.needCust":"A credit invoice needs a customer name: {f}","imp.confirm":"{n} invoices will be imported and recorded as sales. Continue?","imp.busy":"Importing {a} of {b}…","imp.done":"{n} invoices imported.","imp.fail":"{n} failed:","imp.mv":"Old invoice import",
 "vc.hint":"Each currency keeps its own accounts, with no conversion between currencies","vc.usd":"Dollar","vc.try":"Turkish lira","vc.eur":"Euro","vc.stockBase":"Stock value (at cost)","x.cur":"Currency","vc.of":"{c} accounts",
 "lo.refresh":"Firebase refused to renew the login","lo.store":"The phone deleted the login data","lo.noacc":"Account missing or not authorized","lo.err":"Details",
 "dt.label":"📅 Invoice date","dt.done":"Date of invoice {n} changed","dt.bad":"Invalid date","dt.hist":"Date change","dt.future":"The date is in the future, are you sure?",
@@ -1405,6 +1408,279 @@ async function finish(){
  }catch(e){if(btn)btn.disabled=false;alert(errMsg(e))}
 }
 
+/* =====================  استيراد الفواتير اليدوية القديمة (SİPARİŞ FÖYÜ)  ===================== */
+/* كل ملف إكسل = فاتورة. البضاعة بتدخل المخزون وبتطلع فوراً على نفس الفاتورة، فالمخزون ما بيتغيّر */
+let imp=null;
+async function xUnzip(buf){
+ const u=new Uint8Array(buf),dv=new DataView(buf);
+ let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error('zip');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
+ for(let i=0;i<n;i++){
+  const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
+  p+=46+nl+el+cl;
+  const st=off+30+dv.getUint16(off+26,true)+dv.getUint16(off+28,true);
+  out[name]={m,data:u.subarray(st,st+cs)};
+ }
+ return out;
+}
+async function xGet(z,name){
+ const f=z[name];if(!f)return null;let d=f.data;
+ if(f.m===8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+ return new TextDecoder().decode(d);
+}
+const xDoc=s=>new DOMParser().parseFromString(s,'application/xml');
+const xTag=(el,t)=>Array.from(el.getElementsByTagName(t));
+const xTxt=el=>xTag(el,'t').map(t=>t.textContent).join('');
+async function xlsxRows(buf){
+ const z=await xUnzip(buf);
+ const ss=await xGet(z,'xl/sharedStrings.xml');
+ const shared=ss?xTag(xDoc(ss),'si').map(xTxt):[];
+ let path='xl/worksheets/sheet1.xml';
+ try{
+  const wb=xDoc(await xGet(z,'xl/workbook.xml')),sh=xTag(wb,'sheet')[0];
+  const rid=sh&&(sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'));
+  const rel=xTag(xDoc(await xGet(z,'xl/_rels/workbook.xml.rels')),'Relationship').find(r=>r.getAttribute('Id')===rid);
+  if(rel){const t=rel.getAttribute('Target').replace(/^\//,'');path=t.startsWith('xl/')?t:'xl/'+t}
+ }catch(e){}
+ const sx=await xGet(z,path)||await xGet(z,'xl/worksheets/sheet1.xml');
+ if(!sx)throw new Error('sheet');
+ const rows=[];
+ xTag(xDoc(sx),'c').forEach(c=>{
+  const ref=c.getAttribute('r')||'',m=ref.match(/^([A-Z]+)(\d+)$/);if(!m)return;
+  let col=0;for(const ch of m[1])col=col*26+ch.charCodeAt(0)-64;
+  const t=c.getAttribute('t'),v=xTag(c,'v')[0];let val;
+  if(t==='s')val=v?shared[+v.textContent]:'';
+  else if(t==='inlineStr')val=xTxt(c);
+  else if(t==='str'||t==='e')val=v?v.textContent:'';
+  else if(t==='b')val=v?v.textContent==='1':'';
+  else val=v&&v.textContent!==''?+v.textContent:'';
+  if(val===''||val==null)return;
+  (rows[+m[2]-1]=rows[+m[2]-1]||[])[col-1]=val;
+ });
+ return rows;
+}
+const iLow=s=>String(s??'').trim().toLocaleLowerCase('tr');
+function iNum(v){
+ if(typeof v==='number')return v;
+ let s=String(v??'').replace(/[^\d.,-]/g,'');
+ if(s.includes('.')&&s.includes(','))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ else s=s.replace(',','.');
+ const n=parseFloat(s);return isNaN(n)?0:n;
+}
+function iSize(v){
+ const d=String(v??'').match(/\d+/g);if(!d)return '';
+ const k=d.join('_');return SZ.includes(k)?k:'';
+}
+function iDate(v){
+ if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}
+ const m=String(v??'').match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{2,4})/);if(!m)return '';
+ let [d,mo,y]=[+m[1],+m[2],+m[3]];if(y<100)y+=2000;
+ if(d<1||d>31||mo<1||mo>12||y<2000||y>2100)return '';
+ return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+function iField(rows,re,stopRow,isDate){
+ for(let r=0;r<stopRow;r++){
+  const row=rows[r]||[];
+  for(let c=0;c<row.length;c++){
+   const s=String(row[c]??'');if(!re.test(iLow(s)))continue;
+   const after=s.includes(':')?s.slice(s.indexOf(':')+1).trim():'';
+   const cands=[after];
+   for(let cc=c+1;cc<row.length;cc++)if(row[cc]!==undefined&&row[cc]!=='')cands.push(row[cc]);
+   for(let rr=r+1;rr<=r+1;rr++)for(let cc=c+1;cc<((rows[rr]||[]).length);cc++)if(rows[rr][cc]!==undefined&&rows[rr][cc]!=='')cands.push(rows[rr][cc]);
+   for(const v of cands){
+    if(v===''||v==null)continue;
+    if(isDate){const d=iDate(v);if(d)return d;continue}
+    const t=String(v).trim();if(t&&!/[:：]$/.test(t)&&!re.test(iLow(t)))return t;
+   }
+   return '';
+  }
+ }
+ return '';
+}
+function parseForm(rows){
+ let h=-1,col={};
+ const has=(row,re)=>row.findIndex(v=>v!==undefined&&re.test(iLow(v)));
+ for(let r=0;r<rows.length&&h<0;r++){
+  const row=rows[r]||[];
+  const cCode=has(row,/kod|كود|رمز|model/),cQty=has(row,/adet|عدد|كمية|miktar/);
+  if(cCode>=0&&cQty>=0){h=r;col={code:cCode,qty:cQty,color:has(row,/renk|لون/),size:has(row,/boy|beden|size|قياس|مقاس/),price:has(row,/fiyat|سعر|price/),total:has(row,/tutar|مجموع|total/)}}
+ }
+ if(h<0)return null;
+ const lines=[];
+ for(let r=h+1;r<rows.length;r++){
+  const row=rows[r]||[];
+  if(row.some(v=>v!==undefined&&/toplam|المجموع|الإجمالي|total/.test(iLow(v))))break;
+  const code=String(row[col.code]??'').trim(),qty=iNum(row[col.qty]);
+  if(!code||!(qty>0))continue;
+  let price=col.price>=0?iNum(row[col.price]):0;
+  if(!(price>0)&&col.total>=0&&iNum(row[col.total])>0)price=iNum(row[col.total])/qty;
+  const rawSize=col.size>=0?String(row[col.size]??'').trim():'';
+  lines.push({code,color:col.color>=0?String(row[col.color]??'').trim().toUpperCase():'',rawSize,size:iSize(rawSize),qty,price:Math.round(price*100)/100});
+ }
+ return {
+  customer:iField(rows,/müşteri|musteri|الزبون|العميل/,h),
+  country:iField(rows,/ülke|şehir|البلد|الدولة/,h),
+  ship:iField(rows,/kargo|الشحن/,h),
+  date:iField(rows,/tarih|التاريخ/,h,true),
+  lines
+ };
+}
+const impProd=(code,size)=>P(S.cur).find(p=>iLow(p.code||p.name)===iLow(code)&&(p.size||'')===size);
+function impOpen(){
+ imp={files:[],cur:baseCur(),rate:1,pay:'cash',busy:false,msg:''};
+ renderImp();
+}
+function impClose(){imp=null;closeModal();render()}
+async function impPick(list){
+ if(!list||!list.length)return;
+ imp.msg=tt('imp.reading');renderImp();
+ const done=new Set(I(S.cur).filter(i=>i.src).map(i=>i.src));
+ for(const f of Array.from(list)){
+  const e={name:f.name,on:true,err:'',inv:null,dup:done.has(f.name)||imp.files.some(x=>x.name===f.name)};
+  try{
+   if(!/\.xlsx$/i.test(f.name))throw new Error(tt('imp.bad'));
+   const inv=parseForm(await xlsxRows(await f.arrayBuffer()));
+   if(!inv||!inv.lines.length)throw new Error(tt('imp.noLines'));
+   inv.lines.forEach(l=>{const p=impProd(l.code,l.size);l.cost=p?(+p.cost||0):''});
+   e.inv=inv;
+  }catch(err){e.err=(err&&err.message&&!/^(zip|sheet)$/.test(err.message))?err.message:tt('imp.bad');e.on=false}
+  if(!e.dup&&e.inv){
+   const tot=e.inv.lines.reduce((a,l)=>a+l.qty*l.price,0),sig=x=>iLow(x.customer)+'|'+String(x.date||'').slice(0,10)+'|'+Math.round(tot*100);
+   const me2=sig(e.inv);
+   e.dup=I(S.cur).some(i=>!i.cancelled&&iLow(i.customer)+'|'+String(i.date||'').slice(0,10)+'|'+Math.round((+i.total||0)*100)===me2)
+    ||imp.files.some(x=>x.inv&&iLow(x.inv.customer)+'|'+x.inv.date+'|'+Math.round(x.inv.lines.reduce((a,l)=>a+l.qty*l.price,0)*100)===me2);
+  }
+  if(e.dup)e.on=false;
+  imp.files.push(e);
+ }
+ imp.msg='';renderImp();
+}
+function impSet(fi,k,v){imp.files[fi].inv[k]=v}
+function impLine(fi,li,k,v){
+ const l=imp.files[fi].inv.lines[li];
+ if(k==='size'){l.size=v;const p=impProd(l.code,v);if(p&&(l.cost===''||l.cost==null))l.cost=+p.cost||0;renderImp();return}
+ l[k]=(k==='qty'||k==='price')?(+v||0):v;
+ if(k==='qty'||k==='price')impSum();
+}
+function impToggle(fi,v){imp.files[fi].on=v;impSum()}
+function impSum(){const e=document.getElementById('impsum');if(e)e.innerHTML=impSumTxt()}
+function impSumTxt(){
+ const on=imp.files.filter(f=>f.on&&f.inv);
+ const q=on.reduce((a,f)=>a+f.inv.lines.reduce((b,l)=>b+(+l.qty||0),0),0);
+ const t=on.reduce((a,f)=>a+f.inv.lines.reduce((b,l)=>b+(+l.qty||0)*(+l.price||0),0),0);
+ return tt('imp.sum',{n:on.length,q:num(q),t:moneyC(t,imp.cur)});
+}
+function renderImp(){
+ const m=document.getElementById('modal');curInv=null;
+ const curs=curList(),bc=baseCur();
+ const fileHTML=(f,fi)=>{
+  if(!f.inv)return `<div class="card" style="margin:10px 0;padding:10px 12px"><b>${esc(f.name)}</b> <span style="color:#c0392b">— ${esc(f.err)}</span></div>`;
+  const inv=f.inv,tot=inv.lines.reduce((a,l)=>a+l.qty*l.price,0);
+  return `<div class="card" style="margin:10px 0;padding:10px 12px;${f.on?'':'opacity:.55'}">
+  <label style="display:flex;gap:8px;align-items:center;font-weight:600;color:var(--tx)"><input type="checkbox" style="width:auto" ${f.on?'checked':''} onchange="impToggle(${fi},this.checked);this.closest('.card').style.opacity=this.checked?1:.55"> ${esc(f.name)}${f.dup?` <span class="pill" style="color:#c0392b">${tt('imp.dup')}</span>`:''}</label>
+  <div class="row" style="margin-top:8px">
+   <div><label>${tt('imp.cust')}</label><input value="${esc(inv.customer)}" oninput="impSet(${fi},'customer',this.value)"></div>
+   <div><label>${tt('imp.date')}</label><input type="date" value="${esc(inv.date)}" style="${inv.date?'':'outline:2px solid #e74c3c'}" onchange="impSet(${fi},'date',this.value);this.style.outline=this.value?'':'2px solid #e74c3c'"></div>
+   <div><label>${tt('imp.country')}</label><input value="${esc(inv.country)}" oninput="impSet(${fi},'country',this.value)"></div>
+   <div><label>${tt('imp.ship')}</label><input value="${esc(inv.ship)}" oninput="impSet(${fi},'ship',this.value)"></div>
+  </div>
+  <div style="overflow-x:auto"><table style="margin-top:8px"><tr><th>${tt('imp.code')}</th><th>${tt('imp.color')}</th><th>${tt('imp.size')}</th><th>${tt('imp.qty')}</th><th>${tt('imp.price')} (${esc(imp.cur)})</th><th>${tt('imp.cost',{c:esc(bc)})}</th><th></th></tr>
+  ${inv.lines.map((l,li)=>{const p=l.size?impProd(l.code,l.size):null;return `<tr>
+   <td>${esc(l.code)}</td><td>${esc(l.color||'—')}</td>
+   <td><select style="min-width:84px;${l.size?'':'outline:2px solid #e74c3c'}" onchange="impLine(${fi},${li},'size',this.value)"><option value="">${l.rawSize?esc(l.rawSize)+' ?':tt('imp.pickSize')}</option>${SZ.map(z=>`<option value="${z}" ${l.size===z?'selected':''}>${z}</option>`).join('')}</select></td>
+   <td><input type="number" min="0" step="any" style="width:80px" value="${l.qty}" oninput="impLine(${fi},${li},'qty',this.value)">${l.size?`<div class="sub">${serTxt(l.qty,l.size)}</div>`:''}</td>
+   <td><input type="number" min="0" step="any" style="width:84px" value="${l.price}" oninput="impLine(${fi},${li},'price',this.value)"></td>
+   <td><input type="number" min="0" step="any" style="width:80px" value="${l.cost}" placeholder="0" oninput="impLine(${fi},${li},'cost',this.value)"></td>
+   <td>${!l.size?'':p?`<span class="pill">${tt('imp.have')}</span>`:`<span class="pill" style="color:var(--acc)">${tt('imp.new')}</span>`}</td></tr>`}).join('')}
+  <tr><td colspan="4" style="text-align:end;font-weight:600">${tt('imp.total')}</td><td colspan="3" style="font-weight:600">${moneyC(tot,imp.cur)}</td></tr></table></div></div>`;
+ };
+ m.innerHTML=`<div class="box" style="max-width:980px">
+ <h3>${tt('imp.title')}</h3>
+ <p class="sub" style="margin:4px 0 10px">${tt('imp.hint')}</p>
+ <div class="row">
+  <div><label>${tt('imp.pick')}</label><input type="file" accept=".xlsx" multiple ${imp.busy?'disabled':''} onchange="impPick(this.files);this.value=''"></div>
+  <div><label>${tt('imp.cur')}</label><select ${imp.busy?'disabled':''} onchange="imp.cur=this.value;imp.rate=this.value===baseCur()?1:savedRate(this.value);renderImp()">${curs.map(c=>`<option value="${c}" ${imp.cur===c?'selected':''}>${c}</option>`).join('')}</select></div>
+  ${imp.cur!==bc?`<div><label>${tt('imp.rate',{a:esc(bc),b:esc(imp.cur)})}</label><input type="number" min="0" step="any" value="${imp.rate}" oninput="imp.rate=+this.value||0"></div>`:''}
+  <div><label>${tt('imp.pay')}</label><select onchange="imp.pay=this.value">${['cash','transfer','credit'].map(k=>`<option value="${k}" ${imp.pay===k?'selected':''}>${k==='cash'?tt('imp.paid'):tt('pay.'+k)}</option>`).join('')}</select></div>
+ </div>
+ ${imp.msg?`<p style="margin-top:10px;font-weight:600">${esc(imp.msg)}</p>`:''}
+ ${imp.files.map(fileHTML).join('')}
+ ${imp.files.length?`<p id="impsum" style="font-weight:600;margin-top:10px">${impSumTxt()}</p>`:''}
+ <div class="act">${imp.files.some(f=>f.inv)?`<button class="b g" ${imp.busy?'disabled':''} onclick="impRun()">${tt('imp.go')}</button>`:''}<button class="b s" ${imp.busy?'disabled':''} onclick="impClose()">${tt('btn.close')}</button></div></div>`;
+ m.style.display='block';
+}
+async function impRun(){
+ const todo=imp.files.filter(f=>f.on&&f.inv);
+ if(!todo.length)return alert(tt('imp.none'));
+ if(!navigator.onLine)return alert(tt('imp.off'));
+ if(imp.cur!==baseCur()&&!(imp.rate>0))return alert(tt('imp.badRate'));
+ for(const f of todo){
+  if(!f.inv.date)return alert(tt('imp.needDate',{f:f.name}));
+  if(f.inv.lines.some(l=>!l.size))return alert(tt('imp.needSize',{f:f.name}));
+  if(imp.pay==='credit'&&!String(f.inv.customer||'').trim())return alert(tt('imp.needCust',{f:f.name}));
+ }
+ if(!confirm(tt('imp.confirm',{n:todo.length})))return;
+ if(imp.cur!==baseCur())try{localStorage.setItem('kn_rate_'+imp.cur,imp.rate)}catch(e){}
+ imp.busy=true;
+ const bid=S.cur,cur=imp.cur,rate=imp.cur===baseCur()?1:imp.rate,pay=imp.pay,made={},fails=[];let ok=0;
+ for(let k=0;k<todo.length;k++){
+  const f=todo[k];imp.msg=tt('imp.busy',{a:k+1,b:todo.length});renderImp();
+  try{
+   await db.runTransaction(async tx=>{
+    const bref=db.doc('branches/'+bid);
+    const bd=(await tx.get(bref)).data();
+    const no=bd.counter||1,pre=bd.prefix||'',tag=pre+no;
+    const groups={};
+    f.inv.lines.forEach(l=>{const key=iLow(l.code)+'|'+l.size;(groups[key]=groups[key]||[]).push(l)});
+    const plan=[];
+    for(const key of Object.keys(groups)){
+     const ls=groups[key],l0=ls[0],p=impProd(l0.code,l0.size),pid=(p&&p.id)||made[key];
+     if(pid){
+      const r=db.doc(`branches/${bid}/products/${pid}`),s=await tx.get(r);
+      if(s.exists){plan.push({key,r,p:s.data(),ls});continue}
+     }
+     plan.push({key,r:db.collection(`branches/${bid}/products`).doc(),p:null,ls});
+    }
+    const items=[];
+    for(const g of plan){
+     const l0=g.ls[0];
+     if(g.p){
+      const colors=(g.p.colors||[]).map(x=>({n:x.n,q:+x.q||0}));
+      if(colors.length){
+       let add=false;
+       g.ls.forEach(l=>{const nm=l.color||'—';if(!colors.some(x=>x.n===nm)){colors.push({n:nm,q:0});add=true}});
+       if(add)tx.update(g.r,{colors,qty:sumColors(colors)});
+      }
+     }else{
+      const cols=[...new Set(g.ls.map(l=>l.color).filter(Boolean))].map(n=>({n:isPreset(n)?n.toUpperCase():n,q:0}));
+      const pc=g.ls.find(l=>+l.cost>0);
+      tx.set(g.r,{name:l0.code,code:l0.code,size:l0.size,cost:pc?+pc.cost:0,price:Math.round(((+l0.price||0)/rate)*100)/100,min:5*perS(l0.size),colors:cols,qty:0});
+      log(tx,bid,'new',l0.code,0,tt('imp.mv'));
+      made[g.key]=g.r.id;
+     }
+     const pcost=g.p?(+g.p.cost||0):0;
+     g.ls.forEach(l=>{
+      const note=tag+(l.size?' · '+l.size:'')+(l.color?' · '+l.color:'');
+      const mn=g.p?(g.p.code||g.p.name||l.code):l.code;
+      log(tx,bid,'add',mn,+l.qty,tt('imp.mv')+' · '+note);
+      log(tx,bid,'sale',mn,-l.qty,note);
+      const nm=g.p?(g.p.code||g.p.name||l.code):l.code;items.push({pid:g.r.id,name:nm,code:nm,size:l.size,color:l.color||'',qty:+l.qty,price:+l.price||0,cost:(l.cost===''||l.cost==null)?pcost:(+l.cost||0)});
+     });
+    }
+    const sub=items.reduce((a,l)=>a+l.qty*l.price,0);
+    tx.update(bref,{counter:no+1});
+    const d=new Date(f.inv.date+'T12:00:00');
+    tx.set(db.collection(`branches/${bid}/invoices`).doc(),{no,pre,branch:bd.name,date:d.toISOString(),customer:String(f.inv.customer||'').trim(),customerPhone:'',customerCountry:String(f.inv.country||'').trim(),shipping:String(f.inv.ship||'').trim(),official:'',ship:'delivered',boxes:0,pay,seller:sellerName(),discPct:null,items,discount:0,vat:0,subtotal:sub,tax:0,total:sub,company:{...companyInfo(),currency:cur},currency:cur,rate,by:me.email,cancelled:false,imported:true,src:f.name});
+   });
+   ok++;f.on=false;f.dup=true;
+  }catch(e){fails.push(f.name+': '+errMsg(e))}
+ }
+ imp.busy=false;imp.msg=tt('imp.done',{n:ok})+(fails.length?' '+tt('imp.fail',{n:fails.length})+' '+fails.join(' | '):'');
+ renderImp();render();
+}
+
 /* =====================  المخزون والألوان  ===================== */
 function colorsLine(p){
  const cs=p.colors||[];
@@ -1716,7 +1992,7 @@ function invView(){
  return seg+invList();
 }
 function invList(){
- return `<div class="card"><h3>${tt('i.title')} — ${esc(bname(S.cur))} (${periodLabel()})</h3>
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>${tt('i.title')} — ${esc(bname(S.cur))} (${periodLabel()})</h3>${isAdmin()?`<button class="b s sm" onclick="impOpen()">⇪ ${tt('imp.btn')}</button>`:''}</div>
  <div class="row" style="margin-bottom:10px"><div><input placeholder="${tt('i.search')}" value="${esc(iq)}" oninput="iq=this.value;document.getElementById('ilist').innerHTML=invRows()"></div><div><select onchange="offf=this.value;document.getElementById('ilist').innerHTML=invRows()"><option value="" ${!offf?'selected':''}>${tt('ofc.all')}</option><option value="yes" ${offf==='yes'?'selected':''}>${tt('ofc.yes')}</option><option value="no" ${offf==='no'?'selected':''}>${tt('ofc.no')}</option><option value="unset" ${offf==='unset'?'selected':''}>${tt('ofc.unset')}</option></select></div><div>${exBtns('invd')}${isAdmin()?` <button class="b s sm" onclick="expRep('invall','xlsx')">⬇ Excel — ${tt('m.all')}</button>`:''}</div></div>
  <table><tr><th>${tt('th.no')}</th><th>${tt('th.date')}</th><th>${tt('th.customer')}</th><th>${tt('th.total')}</th><th>${tt('th.pay')}</th><th>${tt('ofc.col')}</th><th>${tt('th.by')}</th><th></th></tr>
  <tbody id="ilist">${invRows()}</tbody></table></div>`;
