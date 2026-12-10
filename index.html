@@ -6,9 +6,9 @@
 <title>Kanilla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('kn_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('kn_theme2')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -366,6 +366,13 @@ button.s{background:var(--panel2);color:var(--tx);border:1px solid var(--line2)}
  #modal .box .of{padding:0!important}
  body,html{background:#fff!important}
 }
+
+/* Kanilla v4.0: الأساس أبيض، واللوجو الذهبي عليه */
+:root[data-theme="light"]{--bg:#ffffff;--bg2:#fafafa;--panel:rgba(255,255,255,.92);--panel2:rgba(15,23,42,.03);--line:rgba(15,23,42,.08);--line2:rgba(15,23,42,.13);--in:#fff}
+:root[data-theme="light"] #bg .o1{opacity:.28}
+:root[data-theme="light"] #bg .o2,:root[data-theme="light"] #bg .o3{opacity:.12}
+:root[data-theme="light"] .llogo{background:transparent!important}
+:root[data-theme="light"] #side{background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.06)}
 </style>
 </head>
 <body class="out">
@@ -391,7 +398,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='3.9';
+const APP_VER='4.0';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -957,7 +964,7 @@ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const AVC=['#2563eb','#7c3aed','#db2777','#ea580c','#059669','#0891b2','#ca8a04','#4f46e5'];
 const avatar=n=>{const t=String(n||'?').trim(),w=t.split(/\s+/).filter(Boolean),ini=((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase();let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return `<span class="av" style="background:${AVC[h%AVC.length]}">${esc(ini)}</span>`};
 function sideOpen(v){document.body.classList.toggle('so',!!v)}
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('kn_theme',t)}catch(e){}render()}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('kn_theme2',t)}catch(e){}render()}
 const isDark=()=>document.documentElement.dataset.theme!=='light';
 function greet(){const h=new Date().getHours();return h<12?tt('hi.m'):tt('hi.e')}
 function todayLong(){try{return new Date().toLocaleDateString(lang==='ar'?'ar-u-nu-latn':lang==='tr'?'tr-TR':'en-GB',{weekday:'long',day:'numeric',month:'long'})}catch(e){return dshort(new Date())}}
