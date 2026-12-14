@@ -398,7 +398,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='4.6';
+const APP_VER='4.7';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -1503,7 +1503,7 @@ async function pdfPages(buf){
  }
  return out;
 }
-const HDR=/^(s[ıi]ra|kod|renk|boy|beden|adet|fiyat|tutar|kod no\.?|الرمز|الكود|كود|اللون|لون|القياس|المقاس|العدد|عدد|الكمية|السعر|سعر|المجموع)/;
+const HDR=/^(s[ıi]ra|kod|model|renk|boy|beden|adet|fiyat|tutar|kod no\.?|الرمز|الكود|كود|اللون|لون|القياس|المقاس|العدد|عدد|الكمية|السعر|سعر|المجموع)/;
 function tokRows(toks,ocr){
  toks=toks.filter(t=>String(t.s).trim());if(!toks.length)return [];
  const hs=toks.map(t=>t.y1-t.y0).sort((a,b)=>a-b),h=hs[hs.length>>1]||10;
@@ -1527,7 +1527,7 @@ function tokRows(toks,ocr){
  let hi=-1,hc=[];
  for(let i=0;i<lines.length&&hi<0;i++){
   const txt=lines[i].t.map(w=>iLow(w.s)).join(' ');
-  if(/kod|كود|رمز/.test(txt)&&/adet|عدد|كمية/.test(txt)){hi=i;hc=lines[i].t.filter(w=>HDR.test(iLow(w.s)))}
+  if(/kod|model|كود|رمز/.test(txt)&&/adet|عدد|كمية/.test(txt)){hi=i;hc=lines[i].t.filter(w=>HDR.test(iLow(w.s)))}
  }
  return lines.map((l,i)=>{
   if(ocr||hi<0||i<hi)return phr(l);
@@ -1593,7 +1593,7 @@ function iField(rows,re,stopRow,isDate){
    for(const v of cands){
     if(v===''||v==null)continue;
     if(isDate){const d=iDate(v);if(d)return d;continue}
-    const t=String(v).trim();if(t&&!/[:：]$/.test(t)&&!re.test(iLow(t))&&/\p{L}{2,}/u.test(t))return t;
+    const t=String(v).trim();if(t&&!/[:：]$/.test(t)&&!re.test(iLow(t))&&!HDR.test(iLow(t))&&/\p{L}{2,}/u.test(t))return t;
    }
    return '';
   }
@@ -1708,7 +1708,7 @@ function iItem(cells){
 }
 function parseOcr(rows){
  const lines=[];let first=-1;
- const h=rows.findIndex(r=>{const t=iLow((r||[]).join(' '));return /kod|كود|رمز/.test(t)&&/adet|عدد|كمية|fiyat|renk/.test(t)});
+ const h=rows.findIndex(r=>{const t=iLow((r||[]).join(' '));return /kod|model|كود|رمز/.test(t)&&/adet|عدد|كمية|fiyat|renk/.test(t)});
  for(let r=h>=0?h+1:0;r<rows.length;r++){
   const t=iLow((rows[r]||[]).join(' '));
   if(/toplam|المجموع|الإجمالي|total/.test(t)){if(lines.length)break;continue}
