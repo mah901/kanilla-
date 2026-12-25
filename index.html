@@ -398,7 +398,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='4.7';
+const APP_VER='4.8';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -653,11 +653,11 @@ const ymOf=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1);
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
 const DEF={name:'Kanilla',legal:'FSF TEKSTİL   SEVGİ FIRINCILAR',address:'MERKEZ: Akdeniz Mah. Necatibey Bulvarı\nKamil Tınas İş Hanı No:4 Kat: 7/701 Konak / İZMİR\nTel: +90 232 484 96 40 - KONAK V.D. 562 750 63 554\nŞUBE: Sururi Mah. Hocahanı Sok. Çifte Saraylar İş Hanı\nNo: 5/2 Fatih / İSTANBUL - Tel: +90 542 484 96 40\nInstagram: mogi_kanilla',phone:'',tax:'',currency:'$',vat:0};
 /* أقسام المقاسات الثلاثة (منفصلة) */
-const SZ=['10_15','2_11','6_10'];
+const SZ=['10_15','2_11','6_10','10_14','1_5'];
 const szTag=z=>z?`<span class="pill sz">${esc(z)}</span>`:'';
 let szf=SZ[0],sels=SZ[0];
 /* البيع والمخزون بالسيري: عدد القطع في السيري لكل قسم مقاس (المخزون محفوظ بالقطعة داخلياً) */
-const SZN={'10_15':6,'2_11':5,'6_10':5};
+const SZN={'10_15':6,'2_11':5,'6_10':5,'10_14':5,'1_5':5};
 /* ألوان Kanilla الثابتة */
 const COLORS=['PUDRA','B.MAVI','KREM','SIYAH','LILA','LEYLAK','FUSYA','INDIGO','LACI','ANT','GOLD','ZUMRUT','KIRMIZI'];
 const isPreset=n=>COLORS.includes(String(n||'').trim().toUpperCase());
@@ -1118,7 +1118,7 @@ function dashView(){
  const mSales=I(S.cur).filter(i=>!i.cancelled&&isCur(i,gcur)&&new Date(i.date)>=mStart).reduce((a,i)=>a+(+i.total||0)-(+i.exchangeCredit||0),0);
  const goal=+S.settings.goal||0,gp=goal?mSales/goal:0,rem=Math.max(0,goal-mSales);
  // by size
- const SC={'10_15':'#3b82f6','2_11':'#e3a43a','6_10':'#2dd4bf','':'#94a3b8'},bys={};
+ const SC={'10_15':'#3b82f6','2_11':'#e3a43a','6_10':'#2dd4bf','10_14':'#a78bfa','1_5':'#f472b6','':'#94a3b8'},bys={};
  inv.forEach(i=>(i.items||[]).forEach(l=>{const k=l.size||'';bys[k]=(bys[k]||0)+(+l.qty||0)}));
  const sz=Object.entries(bys).sort((a,b)=>b[1]-a[1]),tp=sz.reduce((a,x)=>a+x[1],0)||1;
  // recent
@@ -1696,14 +1696,16 @@ function iItem(cells){
  let i=ci+1;const col=[];
  while(i<w.length&&(isCol(w[i])||/^[A-Za-zÇĞİÖŞÜçğıöşü.\-]{2,}$/.test(w[i]))&&!/^(tl|usd|eur)$/i.test(w[i])){col.push(w[i]);i++}
  let size='',raw='';
- if(i<w.length&&!/^\d+[.,]\d{1,2}$/.test(w[i])){const z=iSize(w[i]);if(z){size=z;raw=w[i];i++}}
+ let si=-1;if(i<w.length&&!/^\d+[.,]\d{1,2}$/.test(w[i])){const z=iSize(w[i]);if(z){size=z;raw=w[i];si=i;i++}}
  const nums=w.slice(i).map(t=>t.replace(/[^\d.,]/g,'')).filter(t=>/\d/.test(t)).map(iNum).filter(n=>n>0);
  if(!nums.length)return null;
  let qty=nums[0],price=nums[1]||0;
  const total=nums.length>=3?nums[nums.length-1]:0;
  if(total>0)[qty,price]=iQP(nums[0],nums[1]||0,total);
  if(!Number.isInteger(qty)||qty<=0)return null;
- const chk=total>0&&Math.abs(qty*price-total)<=Math.max(0.02,total*0.005);
+ let chk=total>0&&Math.abs(qty*price-total)<=Math.max(0.02,total*0.005);
+ /* رقم بلا فاصل (متل 15) انفهم مقاس بس الحساب ما ركب: جرّب اعتباره العدد */
+ if(!chk&&si>=0&&/^\d+$/.test(raw)){const n2=[+raw,...nums],t2=n2.length>=3?n2[n2.length-1]:0;if(t2>0){const [q2,p2]=iQP(n2[0],n2[1]||0,t2);if(Number.isInteger(q2)&&Math.abs(q2*p2-t2)<=Math.max(0.02,t2*0.005)){qty=q2;price=p2;size='';raw='';chk=true}}}
  return {chk,code,rawColor:col.join('_'),color:iColor(col.join(' ')),rawSize:raw,size,qty,price:Math.round((price||0)*100)/100};
 }
 function parseOcr(rows){
