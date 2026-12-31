@@ -398,7 +398,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='4.8';
+const APP_VER='4.9';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -1244,7 +1244,7 @@ function salesView(){
   <td><button class="b r sm" onclick="cart.splice(${i},1);render()">${tt('s.del')}</button></td></tr>`).join('')||`<tr><td colspan="5">${tt('s.empty')}</td></tr>`}
  </table>
  <div class="row" style="margin-top:14px">
-  <div><label>${tt('s.customer')}</label><input id="cu" value="${esc(cust)}" onchange="cust=this.value"></div>
+  <div><label>${tt('s.customer')}</label><input id="cu" list="custdl" autocomplete="off" value="${esc(cust)}" oninput="cust=this.value;custFill(this.value)" onchange="cust=this.value;custFill(this.value)"><datalist id="custdl">${custDir().map(c=>`<option value="${esc(c.name)}">${esc([c.phone,c.country].filter(Boolean).join(' · '))}</option>`).join('')}</datalist></div>
   ${io.showPhone?`<div><label>${tt('s.phone')}</label><input id="cph" type="tel" dir="ltr" value="${esc(custPhone)}" onchange="custPhone=this.value"></div>`:''}
   <div><label>${tt('s.country')}</label><input id="cco" value="${esc(custCountry)}" onchange="custCountry=this.value"></div>
   <div><label>${tt('s.ship')}</label><input id="csh" value="${esc(custShip)}" onchange="custShip=this.value"></div>
@@ -2767,6 +2767,22 @@ async function cancelPurchase(bid,id){
   });
   loadFin();
  }catch(e){alert(errMsg(e))}
+}
+/* ---------- تعبئة تلقائية لمعلومات الزبون ---------- */
+function custDir(){
+ const m={},nk=n=>String(n||'').trim().toLowerCase();
+ const put=(n,o,d)=>{const k=nk(n);if(!k)return;const e=m[k]=m[k]||{name:String(n).trim(),phone:'',country:'',ship:'',d:''};
+  if(d>=e.d){['phone','country','ship'].forEach(f=>{if(o[f])e[f]=o[f]});e.d=d}else ['phone','country','ship'].forEach(f=>{if(!e[f]&&o[f])e[f]=o[f]})};
+ Object.keys(D||{}).forEach(id=>((D[id]&&D[id].invoices)||[]).forEach(i=>{if(i.cancelled)return;put(i.customer,{phone:i.customerPhone||'',country:i.customerCountry||'',ship:i.shipping||''},i.date||'')}));
+ ((typeof FIN!=='undefined'&&FIN.cust)||[]).forEach(c=>put(c.name,{phone:c.phone||''},'9999'));
+ if(typeof isAdmin==='function'&&isAdmin()&&!FIN.loaded&&!FIN.loading&&!FIN.tried){FIN.tried=1;setTimeout(loadFin,0)}
+ return Object.values(m).sort((a,b)=>a.name.localeCompare(b.name));
+}
+function custFill(v){
+ const k=String(v||'').trim().toLowerCase();if(!k)return;
+ const c=custDir().find(x=>x.name.toLowerCase()===k);if(!c)return;
+ const set=(id,val,fn)=>{if(!val)return;fn(val);const el=document.getElementById(id);if(el)el.value=val};
+ set('cph',c.phone,x=>custPhone=x);set('cco',c.country,x=>custCountry=x);set('csh',c.ship,x=>custShip=x);
 }
 /* ---------- بيانات الزبائن ---------- */
 function saveCust(){
