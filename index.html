@@ -213,6 +213,8 @@ tr:hover td{background:var(--rowb)}
 input,select,textarea{background:var(--in);color:var(--tx);border:1px solid var(--line2);border-radius:10px;padding:9px 11px}
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(59,130,246,.45);border-color:var(--acc)}
 select option{background:var(--bg2);color:var(--tx)}
+.cuw{position:relative}.cusug{display:none;position:fixed;z-index:999;min-width:200px;background:var(--bg2,#fff);color:var(--tx,#111);border:1px solid var(--line2,#ccc);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);max-height:280px;overflow:auto}.cusi{padding:9px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line,#eee)}.cusi:last-child{border-bottom:0}.cusi b{color:var(--tx,#111);font-weight:600}.cusi span{color:var(--mut,#666);font-size:12px}.cusi:hover,.cusi.on{background:var(--rowb,rgba(0,0,0,.05))}
+
 input:disabled{background:var(--panel2);color:var(--mut)}
 label{color:var(--mut)}
 .sub{color:var(--mut)}
@@ -398,7 +400,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='4.9';
+const APP_VER='4.10';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -1244,7 +1246,7 @@ function salesView(){
   <td><button class="b r sm" onclick="cart.splice(${i},1);render()">${tt('s.del')}</button></td></tr>`).join('')||`<tr><td colspan="5">${tt('s.empty')}</td></tr>`}
  </table>
  <div class="row" style="margin-top:14px">
-  <div><label>${tt('s.customer')}</label><input id="cu" list="custdl" autocomplete="off" value="${esc(cust)}" oninput="cust=this.value;custFill(this.value)" onchange="cust=this.value;custFill(this.value)"><datalist id="custdl">${custDir().map(c=>`<option value="${esc(c.name)}">${esc([c.phone,c.country].filter(Boolean).join(' · '))}</option>`).join('')}</datalist></div>
+  <div><label>${tt('s.customer')}</label><div class="cuw"><input id="cu" autocomplete="off" value="${esc(cust)}" oninput="cust=this.value;custSug(this.value);custFill(this.value)" onfocus="custSug(this.value)" onblur="setTimeout(()=>custSug(null),200)" onchange="cust=this.value;custFill(this.value)" onkeydown="custKey(event)"></div></div>
   ${io.showPhone?`<div><label>${tt('s.phone')}</label><input id="cph" type="tel" dir="ltr" value="${esc(custPhone)}" onchange="custPhone=this.value"></div>`:''}
   <div><label>${tt('s.country')}</label><input id="cco" value="${esc(custCountry)}" onchange="custCountry=this.value"></div>
   <div><label>${tt('s.ship')}</label><input id="csh" value="${esc(custShip)}" onchange="custShip=this.value"></div>
@@ -2777,6 +2779,28 @@ function custDir(){
  ((typeof FIN!=='undefined'&&FIN.cust)||[]).forEach(c=>put(c.name,{phone:c.phone||''},'9999'));
  if(typeof isAdmin==='function'&&isAdmin()&&!FIN.loaded&&!FIN.loading&&!FIN.tried){FIN.tried=1;setTimeout(loadFin,0)}
  return Object.values(m).sort((a,b)=>a.name.localeCompare(b.name));
+}
+let custSugL=[],custSugI=-1;
+function custSug(v){
+ let box=document.getElementById('cusug');if(!box){if(v==null)return;box=document.createElement('div');box.id='cusug';box.className='cusug';document.body.appendChild(box)}
+ const k=v==null?'':String(v).trim().toLowerCase();
+ if(v==null||!k){box.style.display='none';custSugL=[];return}
+ const all=custDir();
+ custSugL=all.filter(c=>c.name.toLowerCase().startsWith(k)).concat(all.filter(c=>!c.name.toLowerCase().startsWith(k)&&c.name.toLowerCase().includes(k))).filter(c=>c.name.toLowerCase()!==k).slice(0,8);
+ custSugI=-1;
+ if(!custSugL.length){box.style.display='none';return}
+ box.innerHTML=custSugL.map((c,i)=>`<div class="cusi" onmousedown="event.preventDefault();custPick(${i})"><b>${esc(c.name)}</b>${c.phone||c.country?`<span>${esc([c.phone,c.country].filter(Boolean).join(' · '))}</span>`:''}</div>`).join('');
+ const cu=document.getElementById('cu');if(!cu){box.style.display='none';return}const r=cu.getBoundingClientRect();box.style.left=r.left+'px';box.style.top=(r.bottom+4)+'px';box.style.width=r.width+'px';
+ box.style.display='block';
+}
+window.addEventListener('scroll',e=>{const b=document.getElementById('cusug');if(b&&e.target!==b&&b.style.display==='block')custSug(null)},true);
+function custPick(i){const c=custSugL[i];if(!c)return;const el=document.getElementById('cu');if(el)el.value=c.name;cust=c.name;custFill(c.name);custSug(null)}
+function custKey(e){
+ const box=document.getElementById('cusug');if(!box||box.style.display!=='block')return;
+ const it=box.querySelectorAll('.cusi');
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();custSugI=(custSugI+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,j)=>x.classList.toggle('on',j===custSugI))}
+ else if(e.key==='Enter'&&custSugI>=0){e.preventDefault();custPick(custSugI)}
+ else if(e.key==='Escape')custSug(null);
 }
 function custFill(v){
  const k=String(v||'').trim().toLowerCase();if(!k)return;
