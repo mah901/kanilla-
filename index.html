@@ -400,7 +400,7 @@ const APPCHECK_KEY='';/* مفتاح reCAPTCHA Enterprise (Site key) لتفعيل
 const CONFIGURED=!!(FB_CONFIG.apiKey&&FB_CONFIG.projectId&&ADMIN_EMAIL);
 /* Kanilla مشروع Firebase مستقل تماماً عن MK Kids */
 const DATA_ROOT='';
-const APP_VER='4.10';
+const APP_VER='4.11';
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});
 /* ---------- العمل بدون إنترنت ----------
    المعاملات (بيع، إضافة كمية، مرتجع...) بتحتاج سيرفر. بدون إنترنت منقرأ من النسخة المحفوظة على الجهاز
@@ -1055,19 +1055,20 @@ function usedCurs(){
  Object.keys(S.branches).forEach(id=>{I(id).forEach(add);RT(id).forEach(add);E(id).forEach(add);
   const B=FIN.loaded&&FIN.B&&FIN.B[id];if(B){(B.inv||[]).forEach(add);(B.ret||[]).forEach(add);(B.exp||[]).forEach(add)}});
  (FIN.rec||[]).forEach(add);
+ (FIN.cust||[]).forEach(c=>{if(c.openings)Object.entries(c.openings).forEach(([k,v])=>{if(+v)set.add(k)})});
  const order=[baseCur(),...CURS];
  return [...set].sort((a,b)=>{const x=order.indexOf(a),y=order.indexOf(b);return (x<0?99:x)-(y<0?99:y)});
 }
 function viewCur(){
  const cs=usedCurs();
- if(vcur&&cs.includes(vcur))return vcur;
+ if(vcur&&(cs.includes(vcur)||(tab==='debt'&&CURS.includes(vcur))))return vcur;
  const cnt={};I(S.cur).filter(i=>!i.cancelled).forEach(i=>{const k=symOf(i);cnt[k]=(cnt[k]||0)+1});
  const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
  return best?best[0]:baseCur();
 }
 function setVcur(c){vcur=c;render()}
 function curTabs(){
- const cs=usedCurs();if(cs.length<2)return '';const v=viewCur();
+ const cs=tab==='debt'?[...new Set([...usedCurs(),...CURS])]:usedCurs();if(cs.length<2)return '';const v=viewCur();
  return `<div class="seg">${cs.map(c=>`<button class="${c===v?'on':''}" onclick="setVcur('${esc(c)}')"><b dir="ltr">${esc(c)}</b> ${esc(curName(c))}</button>`).join('')}</div><div class="sub" style="margin:-8px 2px 14px">${tt('vc.hint')}</div>`;
 }
 function stats(bid,cur){
@@ -2634,6 +2635,7 @@ async function loadFin(){
  return FIN.p;
 }
 function finLoading(){return `<div class="card">${tt('loading.fin')}</div>`}
+const custOpen=(c,cur,base)=>c.openings&&typeof c.openings==='object'?(+c.openings[cur]||0):(base?+c.opening||0:0);
 function finCalc(cur){
  cur=cur||viewCur();const base=cur===baseCur();
  const ids=Object.keys(S.branches).sort(),ev=[];
@@ -2663,7 +2665,7 @@ function finCalc(cur){
   return {s,opening,total,paid,sp,bal:opening+total-paid-sp};
  });
  const m={},nameKey={};
- FIN.cust.forEach(c=>{const k=ckey(c.name,c.phone);m[k]={key:k,id:c.id,name:c.name,phone:c.phone||'',address:c.address||'',note:c.note||'',opening:base?+c.opening||0:0,credit:0,col:0,ev:[]};if(!c.phone)nameKey[String(c.name).trim().toLowerCase()]=k});
+ FIN.cust.forEach(c=>{const k=ckey(c.name,c.phone);m[k]={key:k,id:c.id,name:c.name,phone:c.phone||'',address:c.address||'',note:c.note||'',opening:custOpen(c,cur,base),credit:0,col:0,ev:[]};if(!c.phone)nameKey[String(c.name).trim().toLowerCase()]=k});
  const pick=(n,ph)=>{const k=ckey(n,ph);if(m[k])return k;if(!ph){const nk=nameKey[String(n||'').trim().toLowerCase()];if(nk)return nk}return k};
  const ent=(k,n,ph)=>m[k]=m[k]||{key:k,id:'',name:n,phone:ph||'',address:'',note:'',opening:0,credit:0,col:0,ev:[]};
  const invDesc=i=>{const pcs=(i.items||[]).reduce((a,l)=>a+(+l.qty||0),0);return tt('cs.inv',{n:(i.pre||'')+i.no})+' · '+tt('cs.pcs',{n:num(pcs)})+(+i.boxes>0?' · '+num(+i.boxes)+' '+tt('bx.unit'):'')+''};
@@ -2813,7 +2815,8 @@ function saveCust(){
  const g=id=>document.getElementById(id).value.trim();
  const name=g('cu_n'),phone=g('cu_p');
  if(!name)return alert(tt('cu.needName'));
- const data={address:g('cu_a'),note:g('cu_t'),opening:+g('cu_o')||0};
+ const openings={};CURS.forEach((c,i)=>{const v=+g('cu_o'+i)||0;if(v)openings[c]=v});
+ const data={address:g('cu_a'),note:g('cu_t'),openings,opening:openings[baseCur()]||0};
  if(editCu){
   const id=editCu;editCu=null;
   return fire(db.doc('customers/'+id).update(data).then(loadFin));
@@ -3058,7 +3061,7 @@ function debtView(){
  <div><label>${tt('cu.name')}</label><input id="cu_n" value="${esc(ec.name||'')}" ${editCu?'disabled':''}></div>
  <div><label>${tt('sup.phone')}</label><input id="cu_p" type="tel" dir="ltr" value="${esc(ec.phone||'')}" ${editCu?'disabled':''}></div>
  <div><label>${tt('cu.address')}</label><input id="cu_a" value="${esc(ec.address||'')}"></div>
- <div><label>${tt('cu.open')}</label><input id="cu_o" type="number" step="any" value="${esc(ec.opening||'')}"></div>
+ ${CURS.map((c,i)=>`<div><label>${tt('cu.open')} <b dir="ltr">${c}</b></label><input id="cu_o${i}" type="number" step="any" value="${esc(ec.openings?(ec.openings[c]||''):(c===baseCur()?(ec.opening||''):''))}"></div>`).join('')}
  <div><label>${tt('cu.note')}</label><input id="cu_t" value="${esc(ec.note||'')}"></div>
  <div><button class="b g" onclick="saveCust()">${editCu?tt('cu.save'):tt('cu.add')}</button>${editCu?` <button class="b s" onclick="cancelCust()">${tt('btn.cancel')}</button>`:''}</div></div>
  ${editCu?`<p style="font-size:12px;color:var(--mut)">${tt('cu.lockHint')}</p>`:''}</div>
